@@ -620,6 +620,7 @@
   }
   .viewer[hidden]{ display:none; }
   .viewer-stage{
+    position:relative;
     display:flex; flex-direction:column; align-items:flex-start;
     max-width:100%;
     margin:auto;
@@ -748,6 +749,56 @@
     color:var(--ash);
   }
   .viewer-count:empty{ display:none; }
+
+  /* Anything wider than a phone: the photograph takes the glass. It was held
+     to 72% of the window's height with the caption parked underneath, which
+     on a 900px laptop drew a 972px picture in a 1440px window and on a short
+     one barely half the height. Now it keeps only a strip at the top for the
+     controls and a sliver below, and the caption lies over the foot of the
+     picture on a dark band instead of taking room of its own — then goes
+     with the controls when the mouse is still (wakeControls), leaving the
+     photograph alone. A phone keeps its caption underneath: there the width
+     is what limits a picture, so the words below cost it nothing. So does a
+     phone on its side: under 520px of height the caption would cover most of
+     the picture, for a photograph barely taller than the 82vh it had. */
+  @media (min-width:781px) and (min-height:521px){
+    .viewer{ --v-top:48px; --v-bottom:20px; padding:var(--v-top) 64px var(--v-bottom); }
+    .viewer-plate img{
+      max-height:calc(100vh - var(--v-top) - var(--v-bottom));
+      max-height:calc(100dvh - var(--v-top) - var(--v-bottom));
+    }
+    /* Over the photograph, the words are always light on dark whatever the
+       wall is, so the theme's greys give way to white at the strengths that
+       still read over a bright sky. The band is solid enough under the text
+       and feathers off above it. It lets touches through to the picture —
+       double-tap and pinch still land — all but the link it carries. */
+    .viewer-caption{
+      position:absolute; z-index:1; left:0; right:0; bottom:0;
+      margin:0; width:auto; min-width:0;
+      padding:44px 22px 16px;
+      background:linear-gradient(to top, rgba(10,10,10,.8), rgba(10,10,10,.72) calc(100% - 40px), rgba(10,10,10,0));
+      color:#fff; text-shadow:0 1px 2px rgba(0,0,0,.35);
+      pointer-events:none;
+      transition:opacity .5s ease;
+    }
+    .viewer-caption a{ pointer-events:auto; }
+    /* Faded or zoomed, the link is not there to be followed: a tap to bring
+       the caption back, or a drag across a zoomed picture, must not take it. */
+    .viewer.resting .viewer-caption a,
+    .viewer.zoomed .viewer-caption a{ pointer-events:none; }
+    .viewer-caption .viewer-title{ color:#fff; }
+    .viewer-caption .mark-line-1,
+    .viewer-caption .mark-line-2,
+    .viewer-caption .mark-make,
+    .viewer-caption .mark-model,
+    .viewer-caption .mark-lens{ color:rgba(255,255,255,.82); }
+    .viewer-caption .mark-rule{ background:rgba(255,255,255,.3); }
+    .viewer-caption .mark-logo{ opacity:.75; }
+    .viewer-caption .mark-logo-ink{ filter:invert(1); }
+    .viewer-caption .viewer-outing{ color:rgba(255,255,255,.88); }
+    .viewer-caption .viewer-outing-kicker{ color:rgba(255,255,255,.66); }
+    .viewer-caption .viewer-outing:hover .viewer-outing-name{ color:#fff; text-decoration:underline; text-underline-offset:3px; }
+  }
 
   /* Narrower desktops: the same bar and the same rows, drawn closer. */
   @media (max-width:1100px){
@@ -2596,12 +2647,18 @@
      glass is the window less its padding, or the height cap times the shape
      of the picture, whichever runs out first — both read back off the
      stylesheet rather than written down twice, because the cap changes with
-     the breakpoints and this would quietly stop agreeing with them. */
+     the breakpoints and this would quietly stop agreeing with them. On a
+     desktop the cap is the glass's own height less its padding, written as a
+     calc that a browser may hand back unresolved — so the glass is measured
+     too, and the smaller of the two is the one that holds. */
   function drawnCss(p){
     const glass = getComputedStyle(viewer.root);
     const wide = viewer.root.clientWidth
                - parseFloat(glass.paddingLeft) - parseFloat(glass.paddingRight);
-    const tall = parseFloat(getComputedStyle(viewer.img).maxHeight);
+    const room = viewer.root.clientHeight
+               - parseFloat(glass.paddingTop) - parseFloat(glass.paddingBottom);
+    const cap = parseFloat(getComputedStyle(viewer.img).maxHeight);
+    const tall = (cap > 0) ? Math.min(cap, room) : room;
     const shape = (p.w && p.h) ? p.w / p.h : 3 / 2;
     return (tall > 0) ? Math.min(wide, tall * shape) : wide;
   }
@@ -2845,6 +2902,7 @@
       history.pushState({photo: photoId(p)}, '', '#' + photoId(p));
     }
     viewer.root.focus();
+    wakeControls();
   }
 
   function stepViewer(d){
@@ -3388,6 +3446,8 @@
       slide.ahead = null;
       clearTimeout(slide.rest);
       viewer.root.classList.remove('resting');
+      /* Paused on a desktop, the caption still goes when the mouse does. */
+      if (!viewer.root.hidden) wakeControls();
     }
   }
 
@@ -3429,16 +3489,33 @@
     slide.ahead = img;
   }
 
-  /* Any movement brings the controls back; stillness, while the show runs,
-     puts them away again. */
+  /* Any movement brings the controls back; stillness puts them away again —
+     while the show runs, and on anything wider than a phone, where the
+     caption lies over the photograph and should not stay there once it has
+     been read. A phone keeps its words below the picture, out of its way,
+     so outside a slideshow they stay. A pointer resting on a control, or a
+     control reached by keyboard, holds them all where they are. */
+  function restsWhenStill(){
+    return slide.on || window.matchMedia('(min-width:781px) and (min-height:521px)').matches;
+  }
+  function chromeHeld(){
+    return !!viewer.root.querySelector(
+      '.viewer-tools :hover, .viewer-close:hover, .viewer-step:hover, .viewer-outing:hover, ' +
+      '.viewer-tools :focus-visible, .viewer-close:focus-visible, .viewer-step:focus-visible, .viewer-outing:focus-visible');
+  }
   function wakeControls(){
     if (viewer.root.classList.contains('resting')){
       viewer.root.classList.remove('resting');
       slide.wokeAt = Date.now();
     }
     clearTimeout(slide.rest);
-    if (slide.on) slide.rest = setTimeout(function(){
-      if (slide.on) viewer.root.classList.add('resting');
+    if (viewer.root.hidden || !restsWhenStill()) return;
+    slide.rest = setTimeout(function rest(){
+      if (viewer.root.hidden || !restsWhenStill()) return;
+      /* Still over a control: look again in a moment rather than pull it
+         out from under the pointer. */
+      if (chromeHeld()){ slide.rest = setTimeout(rest, REST); return; }
+      viewer.root.classList.add('resting');
     }, REST);
   }
 
