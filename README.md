@@ -283,11 +283,30 @@ with — not by eye:
 | first screenful, ordinary | 1157 KB | **465 KB** |
 | first screenful, retina | 1157 KB | **1103 KB** |
 
-The retina copy sits lower (`2x`, q54) than the ordinary one (`1x`, q65)
-because it carries twice the pixels into the same square inch, so it can afford
-to be leaner — and because it is the copy that sets how long the page takes to
-arrive. The ordinary copy is a third of the weight either way, so starving it
-would buy nothing.
+That table was taken with the retina copy at q54, on the reasoning that it
+carries twice the pixels into the same square inch, so it could afford to be
+leaner. That holds on a retina monitor. But the retina copy is also the one
+**every phone** takes, and a phone is held a foot away: it was the one place on
+the site the photographs looked soft. Starved AVIF doesn't go blocky, it
+smooths, so feathers and reeds melt into what reads as a lower resolution.
+
+So `2x` now starts at q64 (WebP 80, JPEG 84), the budget for it rose to match,
+and AVIF's floor went from 42 to 52. The budget used to walk the most detailed
+photographs — a heron in a tree, the densest landscape — all the way down to
+q42, the softest anything on the site ever looked. What that cost, on the
+roll's 1440 copies:
+
+| | q54, floor 42 | q64, floor 52 |
+|---|---|---|
+| median AVIF | 56 KB | 79 KB |
+| first eight under All, on a phone or retina screen | 302 KB | 413 KB |
+| the whole roll, AVIF | 6.3 MB | 8.9 MB |
+
+An ordinary screen takes the 720 and is untouched, apart from the three
+photographs that used to be pushed below the new floor.
+
+The ordinary copy (`1x`, q65) is a third of the weight either way, so starving
+it would buy nothing.
 
 `full` is the copy the viewer opens. It is fetched one at a time, only when
 someone has clicked a photograph, on top of a frame already on screen — so
@@ -345,17 +364,25 @@ photograph, across this site:
 
 | | median | heaviest |
 |---|---|---|
-| phone | 34K | 242K |
+| phone | 108K | 881K |
 | ordinary desktop | 108K | 881K |
 | retina desktop | 197K | 1.9M |
 | pinched in | 420K | 1.9M |
 
-The roll's copies are never used in the viewer past the width of a column.
-They are not only *cut* for that column, they are graded for it — the 1440 is
-held at q54 with colour at half resolution precisely because it is drawn at
-twice the density there, where the pixels hide it. Opened at 900px on an
-ordinary screen that same file reads at close to 1:1 and the economies show,
-on a saturated edge first.
+The roll's copies are never used in the viewer. They are not only *cut* for
+the column, they are graded for it — colour at half resolution on the 1440,
+and the budget allowed to take quality out of it first — on the understanding
+that a frame in a scroll is not being leaned over. Opening a photograph is
+leaning over it.
+
+This used to apply only past the width of a column, which quietly left out
+every phone: a phone's viewer drew at about 350 points, never crossed the line, and
+so opened the roll's own file at the roll's own size — on a 2x phone, the 720,
+smaller than the scroll had just shown. It was the one screen that never saw
+the copy made to be looked at, and the phone row above used to read 34K.
+
+On a phone the viewer also runs edge to edge, with only the caption keeping
+the roll's margin, so opening a photograph actually makes it bigger.
 
 ## Rebuilds
 

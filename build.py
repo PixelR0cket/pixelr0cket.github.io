@@ -104,10 +104,24 @@ FULL_FORMATS = ("avif", "webp")
 #     AVIF q54 at 1440px                  SSIM 0.9643   1112K
 #     AVIF q58 at 1440px                  SSIM 0.9694   1269K
 #
-# The retina copy sits at q54: better than the site has ever looked *and*
-# lighter than it has ever been, which q58 gives up for a difference nobody
-# reports seeing. It can afford to be leaner than the small copy because it is
-# carrying twice the pixels into the same square inch of screen.
+# The retina copy sat at q54 on that measurement, and the reasoning was sound
+# for the screen it was made for: twice the pixels in the same square inch of
+# a desktop monitor. But it is also the copy every phone takes — any screen at
+# 2x or 3x asks for the 1440 — and a phone is held a foot from the face, where
+# it was the one place on the site the photographs read as soft. AVIF starved
+# does not go blocky the way JPEG does; it smooths, and feathers, reeds and
+# fur melt into something that looks like a lower resolution rather than a
+# heavier compression. Measured again on ten photographs, against the
+# originals at 1053px — what a 3x iPhone draws a photograph in the roll at:
+#
+#     AVIF q54 at 1440px, as it was       SSIM 0.9766    43K median
+#     AVIF q64 at 1440px                  SSIM 0.9833    58K median
+#     the viewer's 1440, q72 4:4:4        SSIM 0.9850    84K median
+#
+# So it sits at q64: most of the way to the viewer's copy for a little over
+# half the extra weight. (Those SSIM figures are a simpler measure than the
+# table above — brightness only, over 8px windows — so compare them with each
+# other, not with it.)
 #
 # The ordinary copy is a third of the weight at the same quality setting, so
 # there is nothing to buy by starving it — it sits higher, at q65.
@@ -118,7 +132,7 @@ FULL_FORMATS = ("avif", "webp")
 # worth spending freely.
 QUALITY = {
     "1x":   {"avif": 65, "webp": 82, "jpg": 86},   # ordinary screens, drawn 1:1
-    "2x":   {"avif": 54, "webp": 74, "jpg": 78},   # retina screens
+    "2x":   {"avif": 64, "webp": 80, "jpg": 84},   # retina screens and every phone
     "full": {"avif": 72, "webp": 86},              # the viewer
 }
 
@@ -157,12 +171,23 @@ SUBSAMPLING = {"1x": "4:4:4", "2x": "4:2:0", "full": "4:4:4"}
 #
 # The viewer's copies are deliberately not capped. Weight is the whole point of
 # a copy that only arrives when somebody has leaned in to look.
+#
+# The 2x caps rose with the 2x quality, by about the weight q64 adds over q54,
+# so the cap still bites on the same few photographs rather than on a third of
+# them.
 BUDGET = {
     "1x": {"avif":  95_000, "webp":  95_000, "jpg": 150_000},
-    "2x": {"avif": 170_000, "webp": 200_000, "jpg": 320_000},
+    "2x": {"avif": 240_000, "webp": 280_000, "jpg": 420_000},
 }
 # Below these a photograph starts to show what was done to it.
-FLOOR = {"avif": 42, "webp": 62, "jpg": 70}
+#
+# AVIF's used to be 42, and the budget walked the most detailed photographs
+# all the way down to it — a landscape at 432K and a heron in a tree went out
+# at q42 on every phone, which is the softest the site ever looked, on exactly
+# the photographs with the most in them to lose. 52 is two steps under the 2x
+# starting point and still under where the old 2x copy began: past it, the
+# weight is accepted and reported rather than taken out of the photograph.
+FLOOR = {"avif": 52, "webp": 62, "jpg": 70}
 STEP = 6
 
 SRC = "originals"

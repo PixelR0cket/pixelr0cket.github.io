@@ -580,10 +580,17 @@
     .page{ padding-top:34px; }
     .roll{ padding-top:34px; }
     /* Centring the picture left it stranded ~190px below the control row.
-       On a phone it hangs from the top instead, just under the controls. */
-    .viewer{ padding:70px 5vw 24px; }
+       On a phone it hangs from the top instead, just under the controls.
+       And it goes edge to edge. With the roll's 5vw either side and a 58vh
+       cap, the viewer drew a photograph exactly as wide as the scroll had —
+       opening one bought nothing but a caption, over a screen left more than
+       half empty. Now it takes the whole width, an upright frame is let down
+       far enough to reach both edges too, and only the words keep the
+       roll's margin. */
+    .viewer{ padding:70px 0 24px; }
     .viewer-stage{ margin:0 auto auto; }
-    .viewer-plate img{ max-height:58vh; }
+    .viewer-plate img{ max-height:75vh; }
+    .viewer-caption{ padding:0 5vw; }
     /* Three targets 8px apart in the corner a thumb reaches for is a mis-tap
        waiting to happen. 46px of padding-box on a 58px pitch leaves real gaps. */
     .viewer-close,.viewer-step{
@@ -1708,13 +1715,6 @@
      a file eight times the weight over eighteen pixels of width. */
   const ENOUGH = 0.87;
 
-  /* The widest the roll's column ever gets — the 702px at the head of SIZES,
-     and the width GRID_WIDTHS in build.py cuts and grades both copies for.
-     Below it the roll's copies are doing the job they were made for; above it
-     they are standing in for a copy that exists. Move the cap up there and
-     this moves with it. */
-  const COLUMN = 702;
-
   /* One copy, and the right one: the smallest that still covers the glass.
      The viewer used to hang the smallest copy there was and then swap the
      full-size one over it a second later, which is why a photograph arrived
@@ -1723,19 +1723,19 @@
      than it holds. */
   function viewCopy(p, from){
     const need = drawnWidth(p) * ENOUGH;
-    /* Past the width of the column, the roll has nothing honest left to offer.
-       Its copies are not merely cut to that column, they are *compressed* for
-       it — see QUALITY in build.py, where the 1440 is held at q54 with colour
-       at half resolution precisely because it is drawn at twice the density
-       in a 702px column, and the pixels hide it.
-       The viewer is a different room. Drawn at 830 or 1200 CSS pixels that
-       same file is being read at something near 1:1, with the economies it
-       was granted on the understanding that nobody would ever see them — and
-       a saturated edge, a red flank against sky, is where they show first.
-       Counting pixels alone could not see this: 1440 covers the glass, so the
-       viewer took it and never asked what it was cut for. The full copy is
-       the one encoded to be looked at, and this is being looked at. */
-    if (p.full && drawnCss(p) > COLUMN) return fullCopy(p, need);
+    /* The roll has nothing honest to offer the viewer, at any size. Its copies
+       are not merely cut for the column, they are *compressed* for it — see
+       QUALITY in build.py, where the 1440 keeps colour at half resolution and
+       gives way to BUDGET first, on the understanding that it is a frame in a
+       scroll and nobody is leaning in. Opening a photograph is leaning in.
+       This used to ask only past the column's 702px, on the idea that below
+       it the roll's copy was doing the job it was made for. That is every
+       phone: a viewer 350 points wide never crossed the line, so a phone was
+       the one screen that never saw the copy made to be looked at — it opened
+       the roll's own file at the roll's own size, and on a 2x phone the 720,
+       smaller than the scroll had just shown. The full copy is the one encoded
+       to be looked at, and this is being looked at, on whatever glass. */
+    if (p.full) return fullCopy(p, need);
     /* Something already decoded and big enough costs nothing at all, so it
        wins outright over a better-fitting file that would have to be fetched. */
     if (inHand(from) && from.naturalWidth >= need) return from.currentSrc;
