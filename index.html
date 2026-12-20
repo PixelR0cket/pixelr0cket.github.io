@@ -627,6 +627,17 @@
   }
   /* .plate carries the right-click and drag deterrence, so the viewer keeps it. */
   .viewer-plate{ background:none; max-width:100%; }
+  /* Once its size is known (reservePlate) the plate is the photograph's
+     frame, and the picture fills it exactly. Sized apart, the two drifted by
+     a pixel or two — the plate rounded to whole pixels, the copies a hair
+     off the original's shape from rounding their own sizes — and the plate's
+     tone showed as a hairline down the right or along the foot of the
+     picture. Filling it trims at most a pixel or two from one edge. */
+  .viewer-plate.sized img{
+    position:absolute; inset:0;
+    width:100%; height:100%; max-width:none; max-height:none;
+    object-fit:cover;
+  }
   /* pan-y leaves the page its vertical scroll — which is how the caption is
      reached on a phone held sideways — while taking pinch away from the
      browser, whose idea of zoom is to blow up the whole fixed overlay. Once
@@ -758,10 +769,10 @@
      picture on a dark band instead of taking room of its own — then goes
      with the controls when the mouse is still (wakeControls), leaving the
      photograph alone. A phone keeps its caption underneath: there the width
-     is what limits a picture, so the words below cost it nothing. So does a
-     phone on its side: under 520px of height the caption would cover most of
-     the picture, for a photograph barely taller than the 82vh it had. */
-  @media (min-width:781px) and (min-height:521px){
+     is what limits a picture, so the words below cost it nothing. A phone
+     on its side lays the caption over the picture too, slimmed to two rows
+     (see the sideways rules further down). */
+  @media (min-width:781px) and (min-height:521px), (max-height:520px) and (orientation:landscape){
     .viewer{ --v-top:48px; --v-bottom:20px; padding:var(--v-top) 64px var(--v-bottom); }
     .viewer-plate img{
       max-height:calc(100vh - var(--v-top) - var(--v-bottom));
@@ -798,6 +809,42 @@
     .viewer-caption .viewer-outing{ color:rgba(255,255,255,.88); }
     .viewer-caption .viewer-outing-kicker{ color:rgba(255,255,255,.66); }
     .viewer-caption .viewer-outing:hover .viewer-outing-name{ color:#fff; text-decoration:underline; text-underline-offset:3px; }
+
+    /* A photograph too narrow to carry its caption — an upright one in a
+       short window, or on a phone on its side — leaves a wide margin either
+       side of it, and the caption stands there instead: beside the picture
+       at its foot, in the wall's own colours, covering nothing.
+       placeCaption decides, and says how wide. It takes touches itself, so
+       a tap on the words does not fall through to the glass and shut the
+       viewer. */
+    .viewer.beside .viewer-caption{
+      left:calc(100% + 16px); right:auto; bottom:0;
+      width:var(--beside-w, 160px);
+      padding:0;
+      background:none; color:var(--ink); text-shadow:none;
+      pointer-events:auto;
+    }
+    .viewer.beside .viewer-caption .viewer-title{ color:var(--ink); }
+    .viewer.beside .viewer-caption .mark-line-1,
+    .viewer.beside .viewer-caption .mark-line-2,
+    .viewer.beside .viewer-caption .mark-make,
+    .viewer.beside .viewer-caption .mark-model,
+    .viewer.beside .viewer-caption .mark-lens{ color:var(--ash); }
+    /* In a column the maker's mark goes above the camera and lens rather
+       than beside them, so the lens is not broken mid-name. */
+    .viewer.beside .viewer-caption .mark-body{
+      flex-direction:column; align-items:flex-start; gap:4px;
+      flex-shrink:1; min-width:0;
+    }
+    .viewer.beside .viewer-caption .mark-rule{ display:none; }
+    .viewer.beside .viewer-caption .mark-logo{ opacity:.34; filter:none; }
+    :root[data-theme="dark"] .viewer.beside .viewer-caption .mark-logo{ opacity:.5; }
+    :root[data-theme="dark"] .viewer.beside .viewer-caption .mark-logo-ink{ filter:invert(1); }
+    .viewer.beside .viewer-caption .viewer-outing{ color:var(--graphite); }
+    .viewer.beside .viewer-caption .viewer-outing-kicker,
+    .viewer.beside .viewer-caption .viewer-outing-name{ white-space:normal; }
+    .viewer.beside .viewer-caption .viewer-outing-kicker{ color:var(--ash); }
+    .viewer.beside .viewer-caption .viewer-outing:hover .viewer-outing-name{ color:var(--ink); }
   }
 
   /* Narrower desktops: the same bar and the same rows, drawn closer. */
@@ -944,11 +991,89 @@
     .mark-logo{ height:11px; }
   }
   /* A phone held sideways is 800-odd points wide, so it reads as a desktop to
-     every width query above while having barely 375 points of height. Judge the
-     photograph by the height it actually has. */
-  @media (max-height:520px){
-    .viewer{ padding:44px 5vw 20px; }
-    .viewer-plate img{ max-height:82vh; }
+     every width query above while having barely 375 points of height — and
+     it is the height that limits the photograph, while the width to either
+     side of it goes begging. So the picture runs from the top of the screen
+     to the bottom, the controls move out into those side margins, and the
+     caption lies over the foot of the picture in two rows rather than four,
+     going with the controls when left alone. 64px either side is the least
+     the controls need; on most phones the picture leaves more than that. */
+  @media (max-height:520px) and (orientation:landscape){
+    .viewer{ --v-top:0px; --v-bottom:0px; padding:0 64px; }
+    .viewer-stage{ margin:auto; }
+    .viewer-plate img{ max-height:100vh; max-height:100dvh; }
+
+    /* Close in the top right corner, the arrows halfway down either side. */
+    .viewer-close,.viewer-step{ bottom:auto; font-size:24px; padding:10px 14px; }
+    .viewer-close{ top:2px; right:4px; transform:none; }
+    .viewer-step{ top:50%; transform:translateY(-50%); font-size:28px; }
+    .viewer-prev{ left:4px; right:auto; }
+    .viewer-next{ right:4px; left:auto; }
+    /* Share over the slideshow in the top left; the count at the foot. */
+    .viewer-tools{ top:2px; left:4px; flex-direction:column; align-items:flex-start; gap:0; }
+    .viewer-share{ padding:12px 8px 8px; }
+    .viewer-play{ padding:8px 8px 12px; }
+    .viewer-play-word{ display:none; }
+    .viewer-play-icon{ display:inline; }
+    .viewer-count{
+      top:auto; bottom:12px; left:8px; right:auto; max-width:56px;
+      text-align:left; font-size:12px; line-height:1.3;
+    }
+    .viewer-where{ display:none; }
+
+    /* Two rows: the title, its exposure and the way to the day it was
+       taken on, then the camera and exactly when. The mark's boxes step
+       aside (display:contents) so its lines flow as one strip, and an empty
+       item the width of the line breaks it in two. The link and the camera
+       are the two long pieces, so they go on different rows. A piece only
+       breaks across lines when it cannot fit a row on its own, over the
+       narrowest pictures. */
+    .viewer-caption{
+      display:flex; flex-wrap:wrap; align-items:baseline; gap:0 12px;
+      padding:26px 14px 9px;
+      font-size:13px; line-height:1.45;
+      background:linear-gradient(to top, rgba(10,10,10,.8), rgba(10,10,10,.7) calc(100% - 26px), rgba(10,10,10,0));
+    }
+    .viewer-caption::before{ content:''; flex-basis:100%; height:0; }
+    .viewer-caption #viewerMark,
+    .viewer-caption .mark,
+    .viewer-caption .mark-exposure,
+    .viewer-caption .mark-body,
+    .viewer-caption .mark-gear{ display:contents; }
+    .viewer-caption .viewer-title,
+    .viewer-caption .mark-line-1,
+    .viewer-caption .viewer-outing{ order:-1; }
+    /* The camera leads the second row, the date stands at its end. */
+    .viewer-caption .mark-line-2{ order:1; margin-left:auto; }
+    .viewer-caption .mark-logo{ height:10px; align-self:center; }
+    .viewer-caption .mark-rule{ align-self:center; height:12px; margin:0 -4px; }
+    /* One line where it fits; over a narrow upright picture the day goes
+       under 'From the outing' rather than past the picture's edge. */
+    .viewer-caption .viewer-outing{
+      display:inline-flex; flex-direction:row; flex-wrap:wrap; gap:0 7px;
+      margin:0 0 0 auto; padding:0; border:0;
+      font-size:12px;
+    }
+    .viewer-caption .viewer-outing-kicker{ font-size:inherit; white-space:nowrap; }
+    .viewer-caption .viewer-outing-name{ font-family:inherit; font-size:inherit; color:inherit; white-space:nowrap; }
+
+    /* Beside the picture on a phone (an upright one, mostly): one piece to
+       a line, in the order they are written — title, exposure, when,
+       camera, and last the way to the day — clear of the screen's foot. */
+    .viewer.beside .viewer-caption{
+      flex-direction:column; flex-wrap:nowrap; align-items:flex-start;
+      padding:0 0 12px;
+    }
+    .viewer.beside .viewer-caption::before{ display:none; }
+    .viewer.beside .viewer-caption .viewer-title,
+    .viewer.beside .viewer-caption .mark-line-1,
+    .viewer.beside .viewer-caption .mark-line-2,
+    .viewer.beside .viewer-caption .viewer-outing{ order:0; }
+    .viewer.beside .viewer-caption .viewer-title{ margin-bottom:2px; }
+    .viewer.beside .viewer-caption .mark-line-2{ margin-left:0; }
+    .viewer.beside .viewer-caption .mark-rule{ display:none; }
+    .viewer.beside .viewer-caption .mark-logo{ align-self:flex-start; margin:8px 0 4px; }
+    .viewer.beside .viewer-caption .viewer-outing{ margin:10px 0 0; }
   }
   /* Solid black artwork has nothing to say on a dark ground, so the ink marks
      are turned to light. Both kinds carry a little more presence than they do
@@ -2745,15 +2870,50 @@
      Never more than the photograph can actually fill: a small original is
      drawn at its own size rather than enlarged, and a box wider than that
      would stand it in a band of its own colour. */
+  /* Where the caption lies over the photograph — as the stylesheet has it:
+     anything wider than a phone, and a phone on its side. */
+  const SIDEWAYS = '(max-height:520px) and (orientation:landscape)';
+  const OVERLAID = '(min-width:781px) and (min-height:521px), ' + SIDEWAYS;
+
+  /* Over a picture narrower than 560px the caption runs to five rows and
+     more, and covers up to half of it — an upright photograph in a short window,
+     or any on a phone on its side, where even the two-row strip is a lot.
+     Those leave a wide margin either side, so the caption stands there
+     instead, beside the picture. The column runs from 16px clear of it to
+     short of the arrow and the close button at the screen's edge (48px in
+     from it on a phone, 64px on a desktop), so it can be as tall as the
+     words need without meeting either, and it wants at least 120px. Where
+     there is less, the caption stays over the picture's foot. */
+  const NARROW = 560, BESIDE_GAP = 16, BESIDE_COLUMN = 120;
+  function placeCaption(p){
+    let column = 0;
+    if (p.w && p.h && window.matchMedia(OVERLAID).matches){
+      const sideways = window.matchMedia(SIDEWAYS).matches;
+      const drawn = drawnCss(p);
+      if (sideways || drawn < NARROW){
+        const edge = sideways ? 48 : 64;
+        column = Math.floor((viewer.root.clientWidth - drawn) / 2 - BESIDE_GAP - edge);
+      }
+    }
+    const beside = column >= BESIDE_COLUMN;
+    viewer.root.classList.toggle('beside', beside);
+    if (beside) viewer.root.style.setProperty('--beside-w', column + 'px');
+    else viewer.root.style.removeProperty('--beside-w');
+  }
+
   function reservePlate(p){
+    placeCaption(p);
     if (!p.w || !p.h){
+      viewer.plate.classList.remove('sized');
       viewer.plate.style.width = '';
       viewer.plate.style.aspectRatio = '';
       return;
     }
     const cap = (p.fulls || []).reduce(function(a, b){ return Math.max(a, b); }, p.w);
-    viewer.plate.style.width = Math.round(Math.min(drawnCss(p), cap)) + 'px';
+    /* Down, never up: a plate rounded up stood a fraction past the glass. */
+    viewer.plate.style.width = Math.floor(Math.min(drawnCss(p), cap)) + 'px';
     viewer.plate.style.aspectRatio = p.w + '/' + p.h;
+    viewer.plate.classList.add('sized');
   }
 
   function revealViewer(p, src){
@@ -2939,6 +3099,7 @@
     document.body.style.top = '';
     window.scrollTo(0, parkedScroll);
     viewer.img.removeAttribute('src');
+    viewer.plate.classList.remove('sized');
     viewer.plate.style.width = '';
     viewer.plate.style.aspectRatio = '';
     viewer.list = [];
@@ -3310,6 +3471,9 @@
        still arriving has to be too. */
     const p = viewer.list[viewer.i];
     if (p) reservePlate(p);
+    /* Turned onto its side, the caption now lies over the picture and
+       should go when left alone; turned back upright, it stays. */
+    wakeControls();
     if (zoom.s === 1) return;
     holdInFrame();
     drawZoom(false);
@@ -3490,18 +3654,24 @@
   }
 
   /* Any movement brings the controls back; stillness puts them away again —
-     while the show runs, and on anything wider than a phone, where the
-     caption lies over the photograph and should not stay there once it has
-     been read. A phone keeps its words below the picture, out of its way,
-     so outside a slideshow they stay. A pointer resting on a control, or a
-     control reached by keyboard, holds them all where they are. */
+     while the show runs, and wherever the caption lies over the photograph
+     (anything wider than a phone, and a phone on its side), where it should
+     not stay once it has been read. A phone held upright keeps its words
+     below the picture, out of its way, so outside a slideshow they stay.
+     The query is the stylesheet's own, for the overlaid caption.
+     A pointer resting on a control, or a control reached by keyboard,
+     holds them all where they are. Not a finger: a touch screen leaves the
+     last thing tapped 'hovered' until the next tap lands somewhere else,
+     which would have kept the controls up for good after one press of an
+     arrow. */
   function restsWhenStill(){
-    return slide.on || window.matchMedia('(min-width:781px) and (min-height:521px)').matches;
+    return slide.on || window.matchMedia(OVERLAID).matches;
   }
   function chromeHeld(){
+    const held = '.viewer-tools :focus-visible, .viewer-close:focus-visible, .viewer-step:focus-visible, .viewer-outing:focus-visible';
+    const over = '.viewer-tools :hover, .viewer-close:hover, .viewer-step:hover, .viewer-outing:hover';
     return !!viewer.root.querySelector(
-      '.viewer-tools :hover, .viewer-close:hover, .viewer-step:hover, .viewer-outing:hover, ' +
-      '.viewer-tools :focus-visible, .viewer-close:focus-visible, .viewer-step:focus-visible, .viewer-outing:focus-visible');
+      window.matchMedia('(hover:hover)').matches ? held + ', ' + over : held);
   }
   function wakeControls(){
     if (viewer.root.classList.contains('resting')){
