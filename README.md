@@ -496,6 +496,22 @@ that falls over — a missing `originals/`, a file that will not open, a full
 disk — leaves the deployed photographs exactly as they were, and a photograph
 that cannot be read is reported and left out rather than ending the run.
 
+## The slideshow
+
+Slideshow, beside Share in the viewer, plays through whatever the viewer
+was opened on — a collection, a species, a day out, or everything — and
+round to the start again at the end. On a phone it is the ▶ beside Share.
+
+Each photograph is held for five seconds (`DWELL` in `index.html`), counted
+from when it is actually on the screen, so a slow file is not cut short;
+the next one is fetched while this one is looked at. A hairline along the
+top fills as its time runs out. After a couple of seconds' stillness the
+controls and the caption fade away and leave the photograph alone; moving
+the mouse or tapping brings them back without stopping anything.
+
+Space plays and pauses. The arrows and a swipe still step, and the show
+carries on from there. Zooming in pauses it, and closing the viewer stops it.
+
 ## Sharing one photograph
 
 Every photograph has its own address, `…/#swan-at-rest`, and the **Share**

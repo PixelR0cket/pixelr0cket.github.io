@@ -691,16 +691,54 @@
      bar, and right-click is held shut over the picture. So it was a link
      nobody could get at. This says it out loud, and reports back in its own
      label rather than throwing a notice over the photograph. */
-  .viewer-share{
-    position:absolute; z-index:1;
-    top:24px; right:60px;
+  /* Share and Slideshow stand together in the top left corner, as far from
+     the close button as the glass allows, and side by side so either can
+     change its word ('Link copied', 'Pause') without running into the other. */
+  .viewer-tools{
+    position:absolute; z-index:1; top:18px; left:16px;
+    display:flex; align-items:center; gap:4px;
+  }
+  .viewer-share,.viewer-play{
     font:inherit; font-size:12px; letter-spacing:.06em; line-height:1;
     color:var(--ash); background:none; border:none; cursor:pointer;
     padding:6px 8px; transition:color .15s ease;
   }
-  .viewer-share:hover,.viewer-share.done{ color:var(--ink); }
-  .viewer-share:focus{ outline:none; }
-  .viewer-share:focus-visible{ outline:1px solid var(--ash); outline-offset:3px; }
+  .viewer-share:hover,.viewer-share.done,.viewer-play:hover{ color:var(--ink); }
+  .viewer-share:focus,.viewer-play:focus{ outline:none; }
+  .viewer-share:focus-visible,.viewer-play:focus-visible{ outline:1px solid var(--ash); outline-offset:3px; }
+  .viewer-play[hidden]{ display:none; }
+  /* A word on a desktop, as the mockup has it; on a phone, where the corner
+     is shared with the count, the symbol alone. */
+  .viewer-play-icon{ display:none; fill:currentColor; vertical-align:middle; }
+  .viewer-play .icon-pause,
+  .viewer.playing .viewer-play .icon-play{ display:none; }
+  .viewer.playing .viewer-play .icon-pause{ display:inline; }
+  .viewer.playing .viewer-play{ color:var(--ink); }
+
+  /* How long the photograph on the glass has left: a hairline along the top
+     edge, filling in the lamp's colour. Only there while the show runs. */
+  .viewer-progress{
+    position:absolute; z-index:1; top:0; left:0; right:0; height:2px;
+    display:none; pointer-events:none;
+  }
+  .viewer.playing .viewer-progress{ display:block; }
+  .viewer-progress span{
+    display:block; height:100%; background:var(--safelight);
+    transform:scaleX(0); transform-origin:left center;
+  }
+
+  /* A slideshow left to itself puts the controls and the caption away after
+     a moment, and the cursor with them: the photograph alone on the glass.
+     Any movement brings them back. */
+  .viewer-tools,.viewer-count,.viewer-close,.viewer-step{
+    transition:color .15s ease, opacity .5s ease;
+  }
+  .viewer.resting{ cursor:none; }
+  .viewer.resting .viewer-tools,
+  .viewer.resting .viewer-count,
+  .viewer.resting .viewer-close,
+  .viewer.resting .viewer-step,
+  .viewer.resting .viewer-caption{ opacity:0; }
   /* Where you are in what you opened: '30 / 60 · Wildlife'. Read, not
      pressed, so it lets every touch through to the photograph. */
   .viewer-count{
@@ -833,13 +871,18 @@
     .viewer-step{ left:auto; }
     .viewer-next{ right:calc(5vw + 52px); }
     .viewer-prev{ right:calc(5vw + 110px); }
-    /* Three targets are already crowding the right corner. Share takes the
-       other one, where no thumb is reaching for anything else. */
-    .viewer-share{ top:14px; left:calc(5vw - 6px); right:auto; }
-    /* The count keeps to the numbers here, and to the left beside Share:
-       centred, '60 / 95' ran in under the arrows, and with the collection's
-       name as well it would run past them. */
-    .viewer-count{ top:22px; left:calc(5vw + 64px); right:auto; text-align:left; }
+    /* Three targets are already crowding the right corner. Share and the
+       slideshow take the other one, where no thumb is reaching for anything
+       else, each a thumb's height. */
+    .viewer-tools{ top:8px; left:calc(5vw - 8px); gap:0; }
+    .viewer-share{ padding:16px 8px; }
+    .viewer-play{ padding:16px 12px; }
+    .viewer-play-word{ display:none; }
+    .viewer-play-icon{ display:inline; }
+    /* The count keeps to the numbers here, and to the left beside the
+       buttons: centred, '60 / 95' ran in under the arrows, and with the
+       collection's name as well it would run past them. */
+    .viewer-count{ top:22px; left:calc(5vw + 92px); right:auto; text-align:left; }
     .viewer-where{ display:none; }
     .frame-actions{ opacity:1; }
 
@@ -909,7 +952,16 @@
 
 <div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Photograph" tabindex="-1" hidden>
   <button class="viewer-close" id="viewerClose" aria-label="Close">&times;</button>
-  <button class="viewer-share" id="viewerShare" aria-label="Copy a link to this photograph">Share</button>
+  <div class="viewer-progress" aria-hidden="true"><span id="viewerProgress"></span></div>
+  <div class="viewer-tools">
+    <button class="viewer-share" id="viewerShare" aria-label="Copy a link to this photograph">Share</button>
+    <button class="viewer-play" id="viewerPlay" type="button" aria-label="Slideshow" aria-pressed="false">
+      <svg class="viewer-play-icon" viewBox="0 0 12 12" width="12" height="12" aria-hidden="true">
+        <path class="icon-play" d="M2.5 1.2v9.6L10.6 6z"/>
+        <path class="icon-pause" d="M2.2 1.5h2.7v9H2.2zM7.1 1.5h2.7v9H7.1z"/>
+      </svg><span class="viewer-play-word" id="viewerPlayWord">Slideshow</span>
+    </button>
+  </div>
   <button class="viewer-step viewer-prev" id="viewerPrev" aria-label="Previous photograph">&#8249;</button>
   <button class="viewer-step viewer-next" id="viewerNext" aria-label="Next photograph">&#8250;</button>
   <div class="viewer-count" id="viewerCount"></div>
@@ -2502,6 +2554,9 @@
     prev:  document.getElementById('viewerPrev'),
     next:  document.getElementById('viewerNext'),
     count: document.getElementById('viewerCount'),
+    play:  document.getElementById('viewerPlay'),
+    playWord: document.getElementById('viewerPlayWord'),
+    progress: document.getElementById('viewerProgress'),
     outing: document.getElementById('viewerOuting'),
     outingName: document.getElementById('viewerOutingName'),
     list:  [],
@@ -2522,7 +2577,7 @@
 
   /* The viewer's own controls, as opposed to the photograph: a gesture that
      lands on one of these is the button's, not the picture's. */
-  const CHROME = '.viewer-close, .viewer-share, .viewer-step';
+  const CHROME = '.viewer-close, .viewer-tools, .viewer-step';
 
   /* The full-size copy is the heaviest file on the site. Step through a
      collection faster than they arrive and the browser is left carrying a
@@ -2651,7 +2706,9 @@
       /* A frame at opacity 0 has to be painted before the transition has
          anywhere to start from. */
       requestAnimationFrame(function(){
-        if (viewer.list[viewer.i] === p) viewer.img.classList.add('shown');
+        if (viewer.list[viewer.i] !== p) return;
+        viewer.img.classList.add('shown');
+        slideShown(p);
       });
     });
   }
@@ -2664,6 +2721,7 @@
     resetZoom(false);
     resetShare();
     dropPendingFull();
+    holdSlide();
     /* A fade needs somewhere to start from, and nought has to be a settled
        fact before the next photograph is hung — otherwise the browser folds
        the two changes together and draws no fade at all, or spends it on the
@@ -2721,6 +2779,7 @@
     const many = viewer.list.length > 1;
     viewer.prev.hidden = !many;
     viewer.next.hidden = !many;
+    viewer.play.hidden = !many;
     /* Where this photograph stands in what was opened, and what that was:
        a collection by name, a species by its own, a day out by its title or
        its date. All of them needs no name. */
@@ -2738,7 +2797,7 @@
      walked straight out into the roll behind. Keep the ring inside. */
   function trapTab(e){
     if (e.key !== 'Tab' || viewer.root.hidden) return;
-    const ring = [viewer.close, viewer.share, viewer.prev, viewer.next, viewer.outing].filter(function(el){
+    const ring = [viewer.close, viewer.share, viewer.play, viewer.prev, viewer.next, viewer.outing].filter(function(el){
       return el && !el.hidden && el.offsetParent !== null;
     });
     if (!ring.length) return;
@@ -2812,6 +2871,7 @@
   }
 
   function closeViewer(){
+    playSlides(false);
     resetZoom(false);
     resetShare();
     dropPendingFull();
@@ -3016,6 +3076,8 @@
       ? ''
       : 'translate(' + zoom.x + 'px,' + zoom.y + 'px) scale(' + zoom.s + ')';
     viewer.root.classList.toggle('zoomed', zoom.s > 1);
+    /* Leaning in to look closer is no time to be moved on. */
+    if (zoom.s > 1 && slide.on) playSlides(false);
   }
 
   function resetZoom(eased){
@@ -3300,6 +3362,110 @@
     viewer.mark.innerHTML = '';
   });
 
+  /* ---------- slideshow ---------- */
+
+  /* Through whatever the viewer was opened on — a collection, a species, a
+     day out — one photograph after another, round to the start again at the
+     end. Each one is given its time from the moment it is on the glass, not
+     from when it was sent for: a slow file is not cut short, and the next is
+     fetched and decoded while this one is looked at, so the change is a fade
+     rather than a wait. */
+  const DWELL = 5000;   // how long each photograph is held
+  const REST = 2500;    // stillness before the controls step aside
+  const slide = {on: false, timer: 0, rest: 0, wokeAt: 0, ahead: null};
+
+  function playSlides(on){
+    on = !!on && viewer.list.length > 1;
+    slide.on = on;
+    viewer.root.classList.toggle('playing', on);
+    viewer.play.setAttribute('aria-pressed', on ? 'true' : 'false');
+    viewer.playWord.textContent = on ? 'Pause' : 'Slideshow';
+    holdSlide();
+    if (on){
+      if (viewer.img.classList.contains('shown')) armSlide();
+      wakeControls();
+    } else {
+      slide.ahead = null;
+      clearTimeout(slide.rest);
+      viewer.root.classList.remove('resting');
+    }
+  }
+
+  /* The clock stops while a photograph is being hung — paintViewer calls this
+     on every step, whoever took it — and the hairline goes back to nothing. */
+  function holdSlide(){
+    clearTimeout(slide.timer);
+    slide.timer = 0;
+    const bar = viewer.progress;
+    bar.style.transition = 'none';
+    bar.style.transform = 'scaleX(0)';
+  }
+
+  function armSlide(){
+    if (!slide.on || document.hidden) return;
+    holdSlide();
+    const bar = viewer.progress;
+    void bar.offsetWidth;
+    bar.style.transition = 'transform ' + DWELL + 'ms linear';
+    bar.style.transform = 'scaleX(1)';
+    slide.timer = setTimeout(function(){
+      slide.timer = 0;
+      if (slide.on && zoom.s === 1) stepViewer(1);
+    }, DWELL);
+    fetchAhead();
+  }
+
+  /* revealViewer says when a photograph is actually drawn. */
+  function slideShown(p){
+    if (slide.on && !slide.timer && viewer.list[viewer.i] === p) armSlide();
+  }
+
+  function fetchAhead(){
+    const p = viewer.list[(viewer.i + 1) % viewer.list.length];
+    if (!p || p === viewer.list[viewer.i]) return;
+    const img = new Image();
+    img.src = viewCopy(p);
+    if (img.decode) img.decode().catch(function(){});
+    slide.ahead = img;
+  }
+
+  /* Any movement brings the controls back; stillness, while the show runs,
+     puts them away again. */
+  function wakeControls(){
+    if (viewer.root.classList.contains('resting')){
+      viewer.root.classList.remove('resting');
+      slide.wokeAt = Date.now();
+    }
+    clearTimeout(slide.rest);
+    if (slide.on) slide.rest = setTimeout(function(){
+      if (slide.on) viewer.root.classList.add('resting');
+    }, REST);
+  }
+
+  /* pointerdown as well as the movements: a tap arrives with no movement
+     before it, and has to be known for a wake-up before its click lands. */
+  ['mousemove', 'touchstart', 'pointerdown'].forEach(function(type){
+    viewer.root.addEventListener(type, wakeControls, {passive: true});
+  });
+
+  viewer.play.addEventListener('click', function(e){
+    e.stopPropagation();
+    playSlides(!slide.on);
+  });
+
+  /* A hidden tab is not being watched: the show waits, and gives the
+     photograph its full time again when it is back. */
+  document.addEventListener('visibilitychange', function(){
+    if (!slide.on) return;
+    if (document.hidden) holdSlide(); else armSlide();
+  });
+
+  /* A file that never arrives is never drawn, and would stop the show dead
+     on it. */
+  viewer.img.addEventListener('error', function(){
+    if (slide.on && !slide.timer) armSlide();
+  });
+
   viewer.close.addEventListener('click', hideViewer);
   viewer.prev.addEventListener('click', function(){ stepViewer(-1); });
   viewer.next.addEventListener('click', function(){ stepViewer(1); });
@@ -3308,13 +3474,23 @@
      click is the tail of a double tap that has just brought it back out. */
   viewer.root.addEventListener('click', function(e){
     if (zoom.s > 1 || dragged || Date.now() - tappedAt < 500) return;
+    /* A tap on a resting slideshow was to bring the controls back, not to
+       shut the photograph. */
+    if (Date.now() - slide.wokeAt < 600) return;
     if (!e.target.closest('.viewer-stage, ' + CHROME)) hideViewer();
   });
   document.addEventListener('keydown', function(e){
     if (viewer.root.hidden) return;
+    wakeControls();
     if (e.key === 'Escape'){ hideViewer(); }
     else if (e.key === 'ArrowLeft'){ stepViewer(-1); }
     else if (e.key === 'ArrowRight'){ stepViewer(1); }
+    /* Space plays and pauses, as it does a video — unless a button has the
+       focus, when Space is already that button's own press. */
+    else if (e.key === ' ' && !(e.target.closest && e.target.closest('button, a'))){
+      e.preventDefault();
+      playSlides(!slide.on);
+    }
   });
 
   /* The rows are broken for the width the page is in. Crossing a breakpoint
