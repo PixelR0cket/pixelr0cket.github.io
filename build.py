@@ -49,6 +49,18 @@ CONTACT_EMAIL = "hello@pixelrocket.studio"
 # contact.jpg (or .png, .tif ...) straight into originals/. It hangs on the
 # contact page only, and never joins the roll.
 CONTACT_IMAGE = "contact"
+# The About page is the contact page grown up: the address above, a photograph,
+# a few lines about you, and what the site holds. ABOUT_PHOTO names one of the
+# roll's own photographs by its link — 'wildlife-red-deer' is the one at
+# '#wildlife-red-deer' — and wins over contact.jpg; empty it to go back to that.
+# ABOUT_TEXT is yours to write. Left empty, the page simply goes without it.
+ABOUT_PHOTO = "wildlife-red-deer"
+ABOUT_TEXT = ""
+# The collections whose captions name the animal in them, so 'Red Kite 3' is
+# counted under Red Kite on the Species page. A title that is not a species —
+# 'Angel', 'Rest' — needs a note beside it saying what is: 'species: Mute Swan'.
+# A note can give any photograph a species, in any collection.
+SPECIES_FROM = ("Wildlife",)
 # The copy the viewer opens. A 27" retina screen draws a photograph about
 # 3100px wide there, so 2000 was being enlarged by half on any large display —
 # the photograph was softest exactly when someone had leaned in to look at it.
@@ -220,7 +232,8 @@ PAGE_STAGE = PAGES
 
 # Fields you can type by hand. A note beside one photograph may set any of
 # them; camera.txt sets the ones a whole roll shares.
-NOTE_KEYS = ("title", "make", "model", "lens", "focal", "aperture", "shutter", "iso", "date")
+NOTE_KEYS = ("title", "species", "make", "model", "lens", "focal", "aperture",
+             "shutter", "iso", "date")
 ROLL_KEYS = ("make", "model", "lens", "focal", "iso")
 
 EXTS = {".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"}
@@ -424,6 +437,18 @@ def title_from(stem):
         return ""
     words = re.sub(r"[_-]+", " ", ORDER_PREFIX.sub("", stem)).strip().split()
     return " ".join(w[0].upper() + w[1:] for w in words if w)
+
+
+def species_from(title):
+    """The animal a caption names: 'Red Kite 3' is a Red Kite, and so is 'Grey
+    Heron In Flight' — a trailing number and a trailing 'in', 'at' or 'on'
+    phrase say which one and where, not what."""
+    words = re.sub(r"\s+\d+$", "", title or "").split()
+    for i, w in enumerate(words[1:], 1):
+        if w.lower() in ("in", "at", "on"):
+            words = words[:i]
+            break
+    return " ".join(words)
 
 
 def average_tone(img):
@@ -1024,6 +1049,9 @@ def lay_out(items):
             "full": full_base,
             "fulls": fulls,
             "title": first(typed(note, "title"), title_from(stem)),
+            "species": first(typed(note, "species"),
+                             species_from(title_from(stem))
+                             if collection in SPECIES_FROM else None),
             "collection": collection,
             "w": w,
             "h": h,
@@ -1088,6 +1116,14 @@ def publish(photos, collections, skipped, keys, reused):
                 "collections": collections, "photos": photos}
     if CONTACT_EMAIL:
         manifest["contact"] = {"heading": CONTACT_HEADING, "email": CONTACT_EMAIL}
+        if ABOUT_TEXT.strip():
+            manifest["contact"]["about"] = ABOUT_TEXT.strip()
+        named = [p for p in photos if p["base"].split("/")[-1] == ABOUT_PHOTO]
+        if ABOUT_PHOTO and named:
+            manifest["contact"]["photo"] = ABOUT_PHOTO
+        elif ABOUT_PHOTO:
+            print(f"  ! ABOUT_PHOTO: no photograph called '{ABOUT_PHOTO}' — "
+                  f"the About page falls back to contact.jpg")
         picture = contact_image()
         if picture:
             manifest["contact"]["image"] = picture

@@ -52,6 +52,43 @@ remembers every name a photograph has been published under (its `was` list),
 the page opens a link to any of them and then shows the current one in the
 address bar, and `p/` keeps a share card at each old name.
 
+## Species
+
+The Species page lists every animal on the site with how many photographs it
+has, and each one opens a roll of just those photographs at an address of its
+own — `#species-red-kite`.
+
+Nothing has to be typed for it. A wildlife photograph is counted under the
+animal its caption names: `Red Kite 3` is a Red Kite, and so is `Grey Heron In
+Flight` — a trailing number, and a trailing phrase starting "in", "at" or "on",
+say which one and where, not what. Only the collections named in
+`SPECIES_FROM` are read this way (Wildlife, to begin with), so a car called
+"Ford Escort" never turns up as a species.
+
+A caption that is not the animal's name — `Angel`, `Rest`, `Early Bird` —
+needs a note saying what is in it:
+
+```
+species: Mute Swan
+```
+
+A note is also how to give a species a name a filename cannot hold:
+`Short Eared Owl.txt` carries `species: Short-eared Owl`. A note works in any
+collection.
+
+## The About page
+
+`#about` is the contact page grown up. It hangs one of the roll's photographs
+(named by its link in `ABOUT_PHOTO`, the red deer to begin with), your name,
+whatever you write in `ABOUT_TEXT`, how many photographs, species and
+collections the site holds, the address in `CONTACT_EMAIL` with a button that
+copies it, and the kit — every body and lens, with how many frames each made,
+read off the photographs themselves.
+
+It used to be called Contact, and `#contact` still opens it. Empty
+`ABOUT_PHOTO` to hang `contact.jpg` instead; empty `CONTACT_EMAIL` and the page
+leaves the site.
+
 ## Typing in your own details
 
 Film scans carry no EXIF, so there is nothing to read off them. Put a `.txt`
@@ -69,8 +106,8 @@ iso: 400
 date: 2026-04-11
 ```
 
-Every line is optional. Fields: `title`, `make`, `model`, `lens`, `focal`,
-`aperture`, `shutter`, `iso`, `date`.
+Every line is optional. Fields: `title`, `species`, `make`, `model`, `lens`,
+`focal`, `aperture`, `shutter`, `iso`, `date`.
 
 Aperture takes `2.8` or `f/2.8`; shutter takes `1/125` or `2s`; date takes
 `2026-04-11`, with a time if you have one. A date with no time shows as a day.
@@ -143,7 +180,7 @@ Google at runtime, so the page is not held behind a stylesheet from one host
 and font files from a second before it can draw a line of text — and no
 visitor is announced to a third party for reading it.
 
-Three faces: Karla for text, Cousine for the sidebar, Reenie Beanie for the
+Three faces: Karla for text, Cousine for the bar across the top, Reenie Beanie for the
 wordmark. Karla ships as one variable file per style covering every weight
 between 400 and 700, rather than a separate cut for each. Reenie Beanie sets
 one line on the whole site, so it ships cut down to the letters a title can be
@@ -242,6 +279,9 @@ photography-portfolio/          <- this is the git repo root
 Top of `build.py`:
 
 - `SITE_TITLE` — the masthead
+- `CONTACT_HEADING` / `CONTACT_EMAIL` — the About page's address
+- `ABOUT_PHOTO` / `ABOUT_TEXT` — its photograph and its few lines about you
+- `SPECIES_FROM` — the collections whose captions name the animal in them
 - `LONG_EDGE` — the viewer's copy, default 3200px
 - `GRID_WIDTHS` — the widths the roll is cut to, default 720 and 1440
 - `FULL_WIDTHS` — the widths the viewer may open, default 1440, 2048 and 3200
@@ -266,11 +306,19 @@ before on a retina one.
 That is why `photos/` holds several hundred files for a few dozen photographs.
 It is all generated: delete the folder and `build.py` writes it again.
 
-`GRID_WIDTHS` is tied to the stylesheet. A column is never drawn wider than
-702px, so 720 covers an ordinary screen and 1440 a retina one. If you change
-the layout's widths in `index.html`, change these to match — and the `SIZES`
-string in `index.html`, which tells the browser how wide a photograph will be
-before it has seen the page.
+`GRID_WIDTHS` is tied to the layout. The roll hangs in rows the width of the
+page, every photograph in a row the same height and none of them cropped, and
+the page stops growing at 1600px — so two landscape frames side by side are
+each drawn at most about 750px wide, which 720 covers on an ordinary screen and
+1440 on a retina one. The one exception is the newest photograph, which leads
+alone across the whole width: it borrows the viewer's copies, which go to
+3200. On a retina desktop that one photograph is the heaviest file on the
+front page, around 390K, and it is the one meant to stop you.
+
+Each frame tells the browser how wide it will be drawn before the page is laid
+out, worked out from its share of its row and from `--gutter`, `--gap` and
+`--row-h` in the stylesheet. Change those and the frames follow by themselves;
+widen the page's cap past 1600px and these widths have to follow too.
 
 Nothing is ever enlarged: an original smaller than 1440px simply keeps its own
 width, and the page is told which widths actually exist.
@@ -333,8 +381,9 @@ The copy an ordinary screen draws 1:1 keeps full colour, because there half-
 resolution colour really is one colour sample per two pixels of car.
 
 The retina copy does not, and that is not a compromise: 4:2:0 colour in a
-1440px file is 720 colour samples across a 702px column — already one per CSS
-pixel, exactly what full colour gives an ordinary screen. Paying twice for it
+1440px file is 720 colour samples across a frame drawn at most about 750px
+wide — near enough one per CSS pixel, which is what full colour gives an
+ordinary screen. Paying twice for it
 would buy nothing but weight, on the one copy that decides how fast the page
 arrives. The viewer's copy keeps full colour, because it is the one being
 looked at.
@@ -376,7 +425,7 @@ photograph, across this site:
 | pinched in | 420K | 1.9M |
 
 The roll's copies are never used in the viewer. They are not only *cut* for
-the column, they are graded for it — colour at half resolution on the 1440,
+the roll, they are graded for it — colour at half resolution on the 1440,
 and the budget allowed to take quality out of it first — on the understanding
 that a frame in a scroll is not being leaned over. Opening a photograph is
 leaning over it.

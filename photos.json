@@ -32,6 +32,7 @@
         3200
       ],
       "title": "Robin 5",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -64,6 +65,7 @@
         2448
       ],
       "title": "Moorhen",
+      "species": "Moorhen",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -95,6 +97,7 @@
         1838
       ],
       "title": "Kestrel 2",
+      "species": "Kestrel",
       "collection": "Wildlife",
       "w": 1440,
       "h": 962,
@@ -126,6 +129,7 @@
         1839
       ],
       "title": "Stonechat 2",
+      "species": "Stonechat",
       "collection": "Wildlife",
       "w": 1440,
       "h": 958,
@@ -157,6 +161,7 @@
         2332
       ],
       "title": "Red Kite 2",
+      "species": "Red Kite",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -189,6 +194,7 @@
         2599
       ],
       "title": "Red Kite 3",
+      "species": "Red Kite",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -220,6 +226,7 @@
         2017
       ],
       "title": "Red Kite 4",
+      "species": "Red Kite",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -251,6 +258,7 @@
         1872
       ],
       "title": "Kestrel 3",
+      "species": "Kestrel",
       "collection": "Wildlife",
       "w": 1440,
       "h": 958,
@@ -283,6 +291,7 @@
         2926
       ],
       "title": "Kestrel 4",
+      "species": "Kestrel",
       "collection": "Wildlife",
       "w": 1440,
       "h": 962,
@@ -315,6 +324,7 @@
         3200
       ],
       "title": "Red Kite 5",
+      "species": "Red Kite",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -347,6 +357,7 @@
         2851
       ],
       "title": "Pied Wagtail",
+      "species": "Pied Wagtail",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -376,6 +387,7 @@
         3200
       ],
       "title": "Red Kite 6",
+      "species": "Red Kite",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -408,6 +420,7 @@
         3200
       ],
       "title": "Grey Heron 2",
+      "species": "Grey Heron",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -440,6 +453,7 @@
         3200
       ],
       "title": "Sika Deer",
+      "species": "Sika Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -472,6 +486,7 @@
         3200
       ],
       "title": "Sika Deer 2",
+      "species": "Sika Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -504,6 +519,7 @@
         3200
       ],
       "title": "Red Deer",
+      "species": "Red Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -536,6 +552,7 @@
         3200
       ],
       "title": "Red Deer 2",
+      "species": "Red Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -568,6 +585,7 @@
         3200
       ],
       "title": "Red Deer 3",
+      "species": "Red Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -600,6 +618,7 @@
         3200
       ],
       "title": "Red Deer 4",
+      "species": "Red Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -661,6 +680,7 @@
         3200
       ],
       "title": "Angel",
+      "species": "Herring Gull",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -690,6 +710,7 @@
         2986
       ],
       "title": "Herring Gull",
+      "species": "Herring Gull",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -722,6 +743,7 @@
         2966
       ],
       "title": "Kingfisher 7",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 959,
@@ -754,6 +776,7 @@
         3200
       ],
       "title": "Robin 3",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -786,6 +809,7 @@
         3200
       ],
       "title": "Grey Wagtail 3",
+      "species": "Grey Wagtail",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -815,6 +839,7 @@
         3200
       ],
       "title": "Grey Wagtail 2",
+      "species": "Grey Wagtail",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -844,6 +869,7 @@
         3200
       ],
       "title": "Grey Wagtail",
+      "species": "Grey Wagtail",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -873,6 +899,7 @@
         3200
       ],
       "title": "Grey Heron In Flight",
+      "species": "Grey Heron",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -902,6 +929,7 @@
         3200
       ],
       "title": "Kestrel",
+      "species": "Kestrel",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -931,6 +959,7 @@
         2940
       ],
       "title": "Stonechat",
+      "species": "Stonechat",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -960,6 +989,7 @@
         3200
       ],
       "title": "Red Kite",
+      "species": "Red Kite",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -987,6 +1017,7 @@
         1524
       ],
       "title": "Grey Heron In Tree",
+      "species": "Grey Heron",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1800,
@@ -1016,6 +1047,7 @@
         3200
       ],
       "title": "Kingfisher 6",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1048,6 +1080,7 @@
         2723
       ],
       "title": "Kingfisher 5",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1079,6 +1112,7 @@
         2007
       ],
       "title": "Kingfisher 4",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1800,
@@ -1111,6 +1145,7 @@
         2938
       ],
       "title": "Kingfisher 3",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 962,
@@ -1143,6 +1178,7 @@
         2723
       ],
       "title": "Kingfisher 1",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1174,6 +1210,7 @@
         2132
       ],
       "title": "Kingfisher 2",
+      "species": "Kingfisher",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1800,
@@ -1206,6 +1243,7 @@
         3200
       ],
       "title": "Meadow Pipit",
+      "species": "Meadow Pipit",
       "collection": "Wildlife",
       "w": 1440,
       "h": 958,
@@ -1235,6 +1273,7 @@
         3200
       ],
       "title": "Grey Heron",
+      "species": "Grey Heron",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1264,6 +1303,7 @@
         3200
       ],
       "title": "Great Crested Grebe",
+      "species": "Great Crested Grebe",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1293,6 +1333,7 @@
         3200
       ],
       "title": "Great Cormorant",
+      "species": "Great Cormorant",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1322,6 +1363,7 @@
         3200
       ],
       "title": "Dunnock",
+      "species": "Dunnock",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1351,6 +1393,7 @@
         3200
       ],
       "title": "Robin 2",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1379,7 +1422,8 @@
         2048,
         2713
       ],
-      "title": "Short Eared Owl",
+      "title": "Short-eared Owl",
+      "species": "Short-eared Owl",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1438,6 +1482,7 @@
         3200
       ],
       "title": "Pony",
+      "species": "Pony",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1470,6 +1515,7 @@
         3200
       ],
       "title": "Robin 6",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1502,6 +1548,7 @@
         3200
       ],
       "title": "Grey Squirrel",
+      "species": "Grey Squirrel",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1534,6 +1581,7 @@
         3200
       ],
       "title": "Robin 7",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1566,6 +1614,7 @@
         3200
       ],
       "title": "Robin 8",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1656,6 +1705,7 @@
         3200
       ],
       "title": "Fallow Deer",
+      "species": "Fallow Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1059,
@@ -1804,6 +1854,7 @@
         3200
       ],
       "title": "Koi",
+      "species": "Koi",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1891,6 +1942,7 @@
         2143
       ],
       "title": "Robin",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 2150,
@@ -1920,6 +1972,7 @@
         2597
       ],
       "title": "Early Bird",
+      "species": "Blue Tit",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1949,6 +2002,7 @@
         3200
       ],
       "title": "Blue Tit 2",
+      "species": "Blue Tit",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2096,6 +2150,7 @@
         3200
       ],
       "title": "Robin 4",
+      "species": "Robin",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2157,6 +2212,7 @@
         3200
       ],
       "title": "Black Swan",
+      "species": "Black Swan",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2621,6 +2677,7 @@
         3200
       ],
       "title": "Stag",
+      "species": "Fallow Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2650,6 +2707,7 @@
         3200
       ],
       "title": "Rest",
+      "species": "Mute Swan",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2737,6 +2795,7 @@
         3200
       ],
       "title": "Gull Attack",
+      "species": "Herring Gull",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2795,6 +2854,7 @@
         2560
       ],
       "title": "Blue Tit",
+      "species": "Blue Tit",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1800,
@@ -2872,6 +2932,7 @@
   "contact": {
     "heading": "Inquiries",
     "email": "hello@pixelrocket.studio",
+    "photo": "wildlife-red-deer",
     "image": {
       "src": "photos/contact-720.jpg",
       "base": "photos/contact",
