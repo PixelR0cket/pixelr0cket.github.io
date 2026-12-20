@@ -19,18 +19,19 @@
   ],
   "photos": [
     {
-      "src": "photos/wildlife-dsc08889-720.jpg",
-      "base": "photos/wildlife-dsc08889",
+      "src": "photos/wildlife-robin-5-720.jpg",
+      "base": "photos/wildlife-robin-5",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc08889",
+      "full": "photos/full/wildlife-robin-5",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Robin 5",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -45,21 +46,24 @@
       "date": "2026-12-12T12:33:32",
       "id": "4c0d6ebef114",
       "added": "2026-12-19T20:13:47",
-      "title": ""
+      "was": [
+        "wildlife-dsc08889"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc08723-720.jpg",
-      "base": "photos/wildlife-dsc08723",
+      "src": "photos/wildlife-moorhen-720.jpg",
+      "base": "photos/wildlife-moorhen",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc08723",
+      "full": "photos/full/wildlife-moorhen",
       "fulls": [
         1440,
         2048,
         2448
       ],
+      "title": "Moorhen",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -74,20 +78,23 @@
       "date": "2026-12-12T12:01:46",
       "id": "db675dd11dec",
       "added": "2026-12-19T20:13:47",
-      "title": ""
+      "was": [
+        "wildlife-dsc08723"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc09359-720.jpg",
-      "base": "photos/wildlife-dsc09359",
+      "src": "photos/wildlife-kestrel-2-720.jpg",
+      "base": "photos/wildlife-kestrel-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc09359",
+      "full": "photos/full/wildlife-kestrel-2",
       "fulls": [
         1440,
         1838
       ],
+      "title": "Kestrel 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 962,
@@ -102,20 +109,23 @@
       "date": "2026-12-19T16:07:48",
       "id": "858f6529439c",
       "added": "2026-12-19T20:11:35",
-      "title": ""
+      "was": [
+        "wildlife-dsc09359"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc09279-720.jpg",
-      "base": "photos/wildlife-dsc09279",
+      "src": "photos/wildlife-stonechat-2-720.jpg",
+      "base": "photos/wildlife-stonechat-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc09279",
+      "full": "photos/full/wildlife-stonechat-2",
       "fulls": [
         1440,
         1839
       ],
+      "title": "Stonechat 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 958,
@@ -130,20 +140,23 @@
       "date": "2026-12-19T14:58:25",
       "id": "bf8f99c8c28d",
       "added": "2026-12-19T20:11:35",
-      "title": ""
+      "was": [
+        "wildlife-dsc09279"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc09260-720.jpg",
-      "base": "photos/wildlife-dsc09260",
+      "src": "photos/wildlife-red-kite-2-720.jpg",
+      "base": "photos/wildlife-red-kite-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc09260",
+      "full": "photos/full/wildlife-red-kite-2",
       "fulls": [
         1440,
         2332
       ],
+      "title": "Red Kite 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -158,21 +171,24 @@
       "date": "2026-12-19T14:26:42",
       "id": "2cb8f8a14779",
       "added": "2026-12-19T20:11:35",
-      "title": ""
+      "was": [
+        "wildlife-dsc09260"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc09180-720.jpg",
-      "base": "photos/wildlife-dsc09180",
+      "src": "photos/wildlife-red-kite-3-720.jpg",
+      "base": "photos/wildlife-red-kite-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc09180",
+      "full": "photos/full/wildlife-red-kite-3",
       "fulls": [
         1440,
         2048,
         2599
       ],
+      "title": "Red Kite 3",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -187,20 +203,23 @@
       "date": "2026-12-19T13:05:26",
       "id": "eadf5b9a3881",
       "added": "2026-12-19T20:11:35",
-      "title": ""
+      "was": [
+        "wildlife-dsc09180"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc09183-720.jpg",
-      "base": "photos/wildlife-dsc09183",
+      "src": "photos/wildlife-red-kite-4-720.jpg",
+      "base": "photos/wildlife-red-kite-4",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc09183",
+      "full": "photos/full/wildlife-red-kite-4",
       "fulls": [
         1440,
         2017
       ],
+      "title": "Red Kite 4",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -215,20 +234,23 @@
       "date": "2026-12-19T13:05:26",
       "id": "f93795e91cd8",
       "added": "2026-12-19T20:11:35",
-      "title": ""
+      "was": [
+        "wildlife-dsc09183"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc09013-720.jpg",
-      "base": "photos/wildlife-dsc09013",
+      "src": "photos/wildlife-kestrel-3-720.jpg",
+      "base": "photos/wildlife-kestrel-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc09013",
+      "full": "photos/full/wildlife-kestrel-3",
       "fulls": [
         1440,
         1872
       ],
+      "title": "Kestrel 3",
       "collection": "Wildlife",
       "w": 1440,
       "h": 958,
@@ -243,21 +265,24 @@
       "date": "2026-12-19T11:49:46",
       "id": "ba1220cfe432",
       "added": "2026-12-19T20:11:35",
-      "title": ""
+      "was": [
+        "wildlife-dsc09013"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc08552-720.jpg",
-      "base": "photos/wildlife-dsc08552",
+      "src": "photos/wildlife-kestrel-4-720.jpg",
+      "base": "photos/wildlife-kestrel-4",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc08552",
+      "full": "photos/full/wildlife-kestrel-4",
       "fulls": [
         1440,
         2048,
         2926
       ],
+      "title": "Kestrel 4",
       "collection": "Wildlife",
       "w": 1440,
       "h": 962,
@@ -272,21 +297,24 @@
       "date": "2026-11-29T15:38:52",
       "id": "e651f9487b97",
       "added": "2026-11-29T19:06:30",
-      "title": ""
+      "was": [
+        "wildlife-dsc08552"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc08538-720.jpg",
-      "base": "photos/wildlife-dsc08538",
+      "src": "photos/wildlife-red-kite-5-720.jpg",
+      "base": "photos/wildlife-red-kite-5",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc08538",
+      "full": "photos/full/wildlife-red-kite-5",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Red Kite 5",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -301,7 +329,9 @@
       "date": "2026-11-29T15:02:58",
       "id": "1d6a5b9460c8",
       "added": "2026-11-29T19:06:30",
-      "title": ""
+      "was": [
+        "wildlife-dsc08538"
+      ]
     },
     {
       "src": "photos/wildlife-pied-wagtail-720.jpg",
@@ -333,18 +363,19 @@
       "added": "2026-11-14T18:27:43"
     },
     {
-      "src": "photos/wildlife-dsc08284-2-720.jpg",
-      "base": "photos/wildlife-dsc08284-2",
+      "src": "photos/wildlife-red-kite-6-720.jpg",
+      "base": "photos/wildlife-red-kite-6",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc08284-2",
+      "full": "photos/full/wildlife-red-kite-6",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Red Kite 6",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -359,21 +390,24 @@
       "date": "2026-11-14T16:17:59",
       "id": "c677b1ae6129",
       "added": "2026-11-14T18:11:32",
-      "title": ""
+      "was": [
+        "wildlife-dsc08284-2"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc06077-4-720.jpg",
-      "base": "photos/wildlife-dsc06077-4",
+      "src": "photos/wildlife-grey-heron-2-720.jpg",
+      "base": "photos/wildlife-grey-heron-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc06077-4",
+      "full": "photos/full/wildlife-grey-heron-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Grey Heron 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -388,21 +422,24 @@
       "date": "2026-10-04T15:20:44",
       "id": "a2ef635016ad",
       "added": "2026-11-08T13:20:37",
-      "title": ""
+      "was": [
+        "wildlife-dsc06077-4"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc08113-720.jpg",
-      "base": "photos/wildlife-dsc08113",
+      "src": "photos/wildlife-sika-deer-720.jpg",
+      "base": "photos/wildlife-sika-deer",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc08113",
+      "full": "photos/full/wildlife-sika-deer",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Sika Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -417,21 +454,24 @@
       "date": "2026-10-31T16:36:20",
       "id": "622ea388028f",
       "added": "2026-11-01T12:54:48",
-      "title": ""
+      "was": [
+        "wildlife-dsc08113"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc07953-720.jpg",
-      "base": "photos/wildlife-dsc07953",
+      "src": "photos/wildlife-sika-deer-2-720.jpg",
+      "base": "photos/wildlife-sika-deer-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc07953",
+      "full": "photos/full/wildlife-sika-deer-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Sika Deer 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -446,21 +486,24 @@
       "date": "2026-10-31T15:55:24",
       "id": "c42f45779a26",
       "added": "2026-11-01T12:32:39",
-      "title": ""
+      "was": [
+        "wildlife-dsc07953"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc07958-720.jpg",
-      "base": "photos/wildlife-dsc07958",
+      "src": "photos/wildlife-red-deer-720.jpg",
+      "base": "photos/wildlife-red-deer",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc07958",
+      "full": "photos/full/wildlife-red-deer",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Red Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -475,21 +518,24 @@
       "date": "2026-10-31T15:55:50",
       "id": "2d5f6f2490e4",
       "added": "2026-11-01T12:12:14",
-      "title": ""
+      "was": [
+        "wildlife-dsc07958"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc07945-720.jpg",
-      "base": "photos/wildlife-dsc07945",
+      "src": "photos/wildlife-red-deer-2-720.jpg",
+      "base": "photos/wildlife-red-deer-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc07945",
+      "full": "photos/full/wildlife-red-deer-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Red Deer 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -504,21 +550,24 @@
       "date": "2026-10-31T15:53:28",
       "id": "d82cde9bd6ee",
       "added": "2026-11-01T12:12:14",
-      "title": ""
+      "was": [
+        "wildlife-dsc07945"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc07927-720.jpg",
-      "base": "photos/wildlife-dsc07927",
+      "src": "photos/wildlife-red-deer-3-720.jpg",
+      "base": "photos/wildlife-red-deer-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc07927",
+      "full": "photos/full/wildlife-red-deer-3",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Red Deer 3",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -533,21 +582,24 @@
       "date": "2026-10-31T15:49:25",
       "id": "97b77e64ebe9",
       "added": "2026-11-01T12:12:14",
-      "title": ""
+      "was": [
+        "wildlife-dsc07927"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc07916-720.jpg",
-      "base": "photos/wildlife-dsc07916",
+      "src": "photos/wildlife-red-deer-4-720.jpg",
+      "base": "photos/wildlife-red-deer-4",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc07916",
+      "full": "photos/full/wildlife-red-deer-4",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Red Deer 4",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -562,7 +614,9 @@
       "date": "2026-10-31T15:47:13",
       "id": "336f62bd475b",
       "added": "2026-11-01T12:12:14",
-      "title": ""
+      "was": [
+        "wildlife-dsc07916"
+      ]
     },
     {
       "src": "photos/landscape-dsc04043-2-720.jpg",
@@ -623,18 +677,19 @@
       "added": "2026-10-29T16:53:21"
     },
     {
-      "src": "photos/wildlife-dsc04186-720.jpg",
-      "base": "photos/wildlife-dsc04186",
+      "src": "photos/wildlife-herring-gull-720.jpg",
+      "base": "photos/wildlife-herring-gull",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc04186",
+      "full": "photos/full/wildlife-herring-gull",
       "fulls": [
         1440,
         2048,
         2986
       ],
+      "title": "Herring Gull",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -649,22 +704,24 @@
       "date": "2026-08-15T18:14:58",
       "id": "3b7ad1c71803",
       "added": "2026-10-29T15:01:54",
-      "title": ""
+      "was": [
+        "wildlife-dsc04186"
+      ]
     },
     {
-      "src": "photos/wildlife-king-fisher-7-720.jpg",
-      "base": "photos/wildlife-king-fisher-7",
+      "src": "photos/wildlife-kingfisher-7-720.jpg",
+      "base": "photos/wildlife-kingfisher-7",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-7",
+      "full": "photos/full/wildlife-kingfisher-7",
       "fulls": [
         1440,
         2048,
         2966
       ],
-      "title": "King Fisher 7",
+      "title": "Kingfisher 7",
       "collection": "Wildlife",
       "w": 1440,
       "h": 959,
@@ -678,22 +735,25 @@
       "iso": 6400,
       "date": "2026-10-28T10:20:32",
       "id": "a1533f78b195",
-      "added": "2026-10-28T17:07:25"
+      "added": "2026-10-28T17:07:25",
+      "was": [
+        "wildlife-king-fisher-7"
+      ]
     },
     {
-      "src": "photos/wildlife-robin-copy-720.jpg",
-      "base": "photos/wildlife-robin-copy",
+      "src": "photos/wildlife-robin-3-720.jpg",
+      "base": "photos/wildlife-robin-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-robin-copy",
+      "full": "photos/full/wildlife-robin-3",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Robin Copy",
+      "title": "Robin 3",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -707,7 +767,10 @@
       "iso": 6400,
       "date": "2026-10-28T09:40:28",
       "id": "a70cdf50bb06",
-      "added": "2026-10-28T17:07:25"
+      "added": "2026-10-28T17:07:25",
+      "was": [
+        "wildlife-robin-copy"
+      ]
     },
     {
       "src": "photos/wildlife-grey-wagtail-3-720.jpg",
@@ -940,19 +1003,19 @@
       "added": "2026-10-17T15:03:38"
     },
     {
-      "src": "photos/wildlife-king-fisher-6-720.jpg",
-      "base": "photos/wildlife-king-fisher-6",
+      "src": "photos/wildlife-kingfisher-6-720.jpg",
+      "base": "photos/wildlife-kingfisher-6",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-6",
+      "full": "photos/full/wildlife-kingfisher-6",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "King Fisher 6",
+      "title": "Kingfisher 6",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -966,22 +1029,25 @@
       "iso": 2500,
       "date": "2026-10-17T08:26:22",
       "id": "dfa0162ed157",
-      "added": "2026-10-17T14:44:48"
+      "added": "2026-10-17T14:44:48",
+      "was": [
+        "wildlife-king-fisher-6"
+      ]
     },
     {
-      "src": "photos/wildlife-king-fisher-5-720.jpg",
-      "base": "photos/wildlife-king-fisher-5",
+      "src": "photos/wildlife-kingfisher-5-720.jpg",
+      "base": "photos/wildlife-kingfisher-5",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-5",
+      "full": "photos/full/wildlife-kingfisher-5",
       "fulls": [
         1440,
         2048,
         2723
       ],
-      "title": "King Fisher 5",
+      "title": "Kingfisher 5",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -995,21 +1061,24 @@
       "iso": 800,
       "date": "2026-10-17T09:03:32",
       "id": "f6e4e30d3229",
-      "added": "2026-10-17T14:38:14"
+      "added": "2026-10-17T14:38:14",
+      "was": [
+        "wildlife-king-fisher-5"
+      ]
     },
     {
-      "src": "photos/wildlife-king-fisher-4-720.jpg",
-      "base": "photos/wildlife-king-fisher-4",
+      "src": "photos/wildlife-kingfisher-4-720.jpg",
+      "base": "photos/wildlife-kingfisher-4",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-4",
+      "full": "photos/full/wildlife-kingfisher-4",
       "fulls": [
         1440,
         2007
       ],
-      "title": "King Fisher 4",
+      "title": "Kingfisher 4",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1800,
@@ -1023,22 +1092,25 @@
       "iso": 2500,
       "date": "2026-10-17T08:26:17",
       "id": "7eee904d8f52",
-      "added": "2026-10-17T14:38:14"
+      "added": "2026-10-17T14:38:14",
+      "was": [
+        "wildlife-king-fisher-4"
+      ]
     },
     {
-      "src": "photos/wildlife-king-fisher-3-720.jpg",
-      "base": "photos/wildlife-king-fisher-3",
+      "src": "photos/wildlife-kingfisher-3-720.jpg",
+      "base": "photos/wildlife-kingfisher-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-3",
+      "full": "photos/full/wildlife-kingfisher-3",
       "fulls": [
         1440,
         2048,
         2938
       ],
-      "title": "King Fisher 3",
+      "title": "Kingfisher 3",
       "collection": "Wildlife",
       "w": 1440,
       "h": 962,
@@ -1052,22 +1124,25 @@
       "iso": 4000,
       "date": "2026-10-17T08:25:47",
       "id": "29dccdc60772",
-      "added": "2026-10-17T14:38:14"
+      "added": "2026-10-17T14:38:14",
+      "was": [
+        "wildlife-king-fisher-3"
+      ]
     },
     {
-      "src": "photos/wildlife-king-fisher-1-720.jpg",
-      "base": "photos/wildlife-king-fisher-1",
+      "src": "photos/wildlife-kingfisher-1-720.jpg",
+      "base": "photos/wildlife-kingfisher-1",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-1",
+      "full": "photos/full/wildlife-kingfisher-1",
       "fulls": [
         1440,
         2048,
         2723
       ],
-      "title": "King Fisher 1",
+      "title": "Kingfisher 1",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1081,21 +1156,24 @@
       "iso": 4000,
       "date": "2026-10-17T08:25:33",
       "id": "fe6c5eabb0f3",
-      "added": "2026-10-17T14:38:14"
+      "added": "2026-10-17T14:38:14",
+      "was": [
+        "wildlife-king-fisher-1"
+      ]
     },
     {
-      "src": "photos/wildlife-king-fisher-2-720.jpg",
-      "base": "photos/wildlife-king-fisher-2",
+      "src": "photos/wildlife-kingfisher-2-720.jpg",
+      "base": "photos/wildlife-kingfisher-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-king-fisher-2",
+      "full": "photos/full/wildlife-kingfisher-2",
       "fulls": [
         1440,
         2132
       ],
-      "title": "King Fisher 2",
+      "title": "Kingfisher 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1800,
@@ -1109,7 +1187,10 @@
       "iso": 4000,
       "date": "2026-10-17T08:25:33",
       "id": "189afe00bbbc",
-      "added": "2026-10-17T14:38:14"
+      "added": "2026-10-17T14:38:14",
+      "was": [
+        "wildlife-king-fisher-2"
+      ]
     },
     {
       "src": "photos/wildlife-meadow-pipit-720.jpg",
@@ -1344,18 +1425,19 @@
       "added": "2026-09-26T20:30:35"
     },
     {
-      "src": "photos/wildlife-dsc05233-720.jpg",
-      "base": "photos/wildlife-dsc05233",
+      "src": "photos/wildlife-pony-720.jpg",
+      "base": "photos/wildlife-pony",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc05233",
+      "full": "photos/full/wildlife-pony",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Pony",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1370,21 +1452,24 @@
       "date": "2026-09-26T12:47:28",
       "id": "e61091256b9e",
       "added": "2026-09-26T20:20:59",
-      "title": ""
+      "was": [
+        "wildlife-dsc05233"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc05221-720.jpg",
-      "base": "photos/wildlife-dsc05221",
+      "src": "photos/wildlife-robin-6-720.jpg",
+      "base": "photos/wildlife-robin-6",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc05221",
+      "full": "photos/full/wildlife-robin-6",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Robin 6",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1399,21 +1484,24 @@
       "date": "2026-09-26T12:19:44",
       "id": "278beb3dd9ca",
       "added": "2026-09-26T20:20:59",
-      "title": ""
+      "was": [
+        "wildlife-dsc05221"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc05216-720.jpg",
-      "base": "photos/wildlife-dsc05216",
+      "src": "photos/wildlife-grey-squirrel-720.jpg",
+      "base": "photos/wildlife-grey-squirrel",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc05216",
+      "full": "photos/full/wildlife-grey-squirrel",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Grey Squirrel",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1428,21 +1516,24 @@
       "date": "2026-09-26T12:15:45",
       "id": "f7194e6486a3",
       "added": "2026-09-26T20:20:59",
-      "title": ""
+      "was": [
+        "wildlife-dsc05216"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc05123-720.jpg",
-      "base": "photos/wildlife-dsc05123",
+      "src": "photos/wildlife-robin-7-720.jpg",
+      "base": "photos/wildlife-robin-7",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc05123",
+      "full": "photos/full/wildlife-robin-7",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Robin 7",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1457,21 +1548,24 @@
       "date": "2026-09-26T11:13:44",
       "id": "ec4ea6250dcc",
       "added": "2026-09-26T20:20:59",
-      "title": ""
+      "was": [
+        "wildlife-dsc05123"
+      ]
     },
     {
-      "src": "photos/wildlife-dsc05102-720.jpg",
-      "base": "photos/wildlife-dsc05102",
+      "src": "photos/wildlife-robin-8-720.jpg",
+      "base": "photos/wildlife-robin-8",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc05102",
+      "full": "photos/full/wildlife-robin-8",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Robin 8",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1486,7 +1580,9 @@
       "date": "2026-09-26T11:13:27",
       "id": "0bb382e46c9b",
       "added": "2026-09-26T20:20:59",
-      "title": ""
+      "was": [
+        "wildlife-dsc05102"
+      ]
     },
     {
       "src": "photos/landscape-dsc04985-720.jpg",
@@ -1547,18 +1643,19 @@
       "title": ""
     },
     {
-      "src": "photos/wildlife-dsc04796-720.jpg",
-      "base": "photos/wildlife-dsc04796",
+      "src": "photos/wildlife-fallow-deer-720.jpg",
+      "base": "photos/wildlife-fallow-deer",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc04796",
+      "full": "photos/full/wildlife-fallow-deer",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Fallow Deer",
       "collection": "Wildlife",
       "w": 1440,
       "h": 1059,
@@ -1573,7 +1670,9 @@
       "date": "2026-09-20T15:38:42",
       "id": "9159e0d68de6",
       "added": "2026-09-20T20:06:19",
-      "title": ""
+      "was": [
+        "wildlife-dsc04796"
+      ]
     },
     {
       "src": "photos/landscape-caminito-del-rey-720.jpg",
@@ -1692,18 +1791,19 @@
       "title": ""
     },
     {
-      "src": "photos/wildlife-dsc00573-720.jpg",
-      "base": "photos/wildlife-dsc00573",
+      "src": "photos/wildlife-koi-720.jpg",
+      "base": "photos/wildlife-koi",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc00573",
+      "full": "photos/full/wildlife-koi",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Koi",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1718,7 +1818,9 @@
       "date": "2025-11-23T14:10:10",
       "id": "b8a9c1b03372",
       "added": "2026-09-06T10:39:22",
-      "title": ""
+      "was": [
+        "wildlife-dsc00573"
+      ]
     },
     {
       "src": "photos/nightwork-twilight-720.jpg",
@@ -1834,18 +1936,19 @@
       "added": "2026-09-02T19:00:30"
     },
     {
-      "src": "photos/wildlife-dsc00725-720.jpg",
-      "base": "photos/wildlife-dsc00725",
+      "src": "photos/wildlife-blue-tit-2-720.jpg",
+      "base": "photos/wildlife-blue-tit-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-dsc00725",
+      "full": "photos/full/wildlife-blue-tit-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
+      "title": "Blue Tit 2",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1860,7 +1963,9 @@
       "date": "2025-12-20T11:14:47",
       "id": "6c43a30c2ba2",
       "added": "2026-09-02T19:00:30",
-      "title": ""
+      "was": [
+        "wildlife-dsc00725"
+      ]
     },
     {
       "src": "photos/landscape-dsc01497-2-720.jpg",
@@ -1978,19 +2083,19 @@
       "added": "2026-08-28T11:30:09"
     },
     {
-      "src": "photos/wildlife-robin-copy-2-720.jpg",
-      "base": "photos/wildlife-robin-copy-2",
+      "src": "photos/wildlife-robin-4-720.jpg",
+      "base": "photos/wildlife-robin-4",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-robin-copy-2",
+      "full": "photos/full/wildlife-robin-4",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Robin Copy 2",
+      "title": "Robin 4",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2004,7 +2109,10 @@
       "iso": 4000,
       "date": "2026-07-27T13:24:12",
       "id": "ba69b8c50d32",
-      "added": "2026-08-25T14:24:04"
+      "added": "2026-08-25T14:24:04",
+      "was": [
+        "wildlife-robin-copy-2"
+      ]
     },
     {
       "src": "photos/landscape-winter-moon-720.jpg",

@@ -46,6 +46,12 @@ Rest". Camera defaults like `DSC01234.jpg` are recognised and left blank rather
 than shown as a serial number. To write a caption that a filename cannot hold,
 type it in a note — see below.
 
+Renaming a file changes its link, `#wildlife-dsc09180` becoming
+`#wildlife-red-kite-3`, but links already sent out keep working. `photos.json`
+remembers every name a photograph has been published under (its `was` list),
+the page opens a link to any of them and then shows the current one in the
+address bar, and `p/` keeps a share card at each old name.
+
 ## Typing in your own details
 
 Film scans carry no EXIF, so there is nothing to read off them. Put a `.txt`

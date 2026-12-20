@@ -1961,7 +1961,10 @@
   /* A photograph named in the address bar opens straight onto it, switching to
      a tab that actually holds it if the one showing does not. */
   function openById(id, deep){
-    const p = photos.filter(function(x){ return photoId(x) === id; })[0];
+    /* A link sent before a file was renamed carries the old name. The manifest
+       keeps those under `was`, and the viewer then rewrites the address. */
+    const p = photos.filter(function(x){ return photoId(x) === id; })[0]
+           || photos.filter(function(x){ return (x.was || []).indexOf(id) !== -1; })[0];
     if (!p) return false;
     if (visible().indexOf(p) === -1){
       active = p.collection || ALL;

@@ -292,16 +292,21 @@ def previous_arrivals():
     The page is ordered by the day a photograph joined the site, not the day it
     was taken — so a negative scanned today goes to the top where you will see
     it, instead of sinking to wherever it was shot.
+
+    Also every name each photograph has been published under, so that renaming
+    a file to fix its caption does not break a link someone was already sent.
     """
     try:
         with open(MANIFEST, encoding="utf-8") as fh:
             old = json.load(fh)
     except (OSError, ValueError):
-        return {}, {}
+        return {}, {}, {}
     photos = old.get("photos", [])
     by_id = {p["id"]: p["added"] for p in photos if p.get("id") and p.get("added")}
     by_src = {p["src"]: p["added"] for p in photos if p.get("src") and p.get("added")}
-    return by_id, by_src
+    names = {p["id"]: p.get("was", []) + [p["base"].split("/")[-1]]
+             for p in photos if p.get("id") and p.get("base")}
+    return by_id, by_src, names
 
 
 def read_note(path, allowed):
@@ -847,6 +852,8 @@ def share_pages(photos):
     them still cannot read anything newer.
     """
     fresh(PAGE_STAGE)
+    current = {photo["full"].split("/")[-1] for photo in photos}
+    kept = 0
     for photo in photos:
         slug = photo["full"].split("/")[-1]
         title = photo.get("title") or "Photograph"
@@ -862,9 +869,15 @@ def share_pages(photos):
             image=html.escape(f"{SITE_URL}/{OUT}/{slug}-{photo['grid'][-1]}.jpg", quote=True),
             w=photo["w"], h=photo["h"],
         )
-        with open(os.path.join(PAGE_STAGE, f"{slug}.html"), "w", encoding="utf-8") as fh:
-            fh.write(card)
-    print(f"  {len(photos)} share cards in {PAGES}/")
+        # The same card under each name it was published as before, pointing at
+        # the name it has now. A former name another photograph has since taken
+        # belongs to that photograph.
+        for name in [slug] + [w for w in photo.get("was", []) if w not in current]:
+            with open(os.path.join(PAGE_STAGE, f"{name}.html"), "w", encoding="utf-8") as fh:
+                fh.write(card)
+            kept += name != slug
+    print(f"  {len(photos)} share cards in {PAGES}/"
+          + (f", and {kept} under names since changed" if kept else ""))
 
 
 # ---------------------------------------------------------------- main
@@ -934,7 +947,7 @@ def lay_out(items):
     existed. The page drops a frame whose file is missing, so the site went on
     looking perfectly well while quietly holding fewer photographs.
     """
-    known_by_id, known_by_src = previous_arrivals()
+    known_by_id, known_by_src, known_names = previous_arrivals()
     collections, photos, used, skipped, keys = [], [], set(), [], set()
     reused = 0
 
@@ -1036,6 +1049,11 @@ def lay_out(items):
         record["added"] = first(known_by_id.get(photo_id),
                                 known_by_src.get(record["src"]),
                                 ARRIVED)
+        # The names it went by before a rename. The page opens a link to any of
+        # them, and share_pages() keeps a card at each, so nothing sent out dies.
+        was = [s for s in dict.fromkeys(known_names.get(photo_id, [])) if s != slug]
+        if was:
+            record["was"] = was
         photos.append({k: v for k, v in record.items() if v not in (None, "")})
         photos[-1].setdefault("title", "")
 
