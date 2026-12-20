@@ -61,6 +61,11 @@ ABOUT_TEXT = ""
 # 'Angel', 'Rest' — needs a note beside it saying what is: 'species: Mute Swan'.
 # A note can give any photograph a species, in any collection.
 SPECIES_FROM = ("Wildlife",)
+# Every day photographs were taken on is an outing, with a page of its own.
+# This file, straight inside originals/, is where a day is given a title, a
+# place and a few lines about it — see outing_notes() for how it reads. Days it
+# says nothing about still get their page, titled with the date.
+OUTINGS_FILE = "outings.txt"
 # The copy the viewer opens. A 27" retina screen draws a photograph about
 # 3100px wide there, so 2000 was being enlarged by half on any large display —
 # the photograph was softest exactly when someone had leaned in to look at it.
@@ -449,6 +454,67 @@ def species_from(title):
             words = words[:i]
             break
     return " ".join(words)
+
+
+OUTING_DAY = re.compile(r"\s*(\d{4}-\d{2}-\d{2})\s*")
+OUTING_KEY = re.compile(r"\s*(title|place)\s*:\s*(.+)", re.I)
+
+
+def outing_notes(days):
+    """What originals/outings.txt says about each day out.
+
+    A day on a line of its own starts an outing; a title and a place may
+    follow, and everything after them is the words, a blank line between
+    paragraphs:
+
+        2026-10-17
+        title: Kingfishers
+        place: The river
+        Six of them in an hour, all from the same stump.
+
+    Lines starting with # are ignored. Returns {day: {title, place, text}}.
+    """
+    path = os.path.join(SRC, OUTINGS_FILE)
+    if not os.path.isfile(path):
+        return {}
+    notes, day, body = {}, None, []
+
+    def finish():
+        text = "\n".join(body).strip()
+        if day and text:
+            paragraphs = re.split(r"\n\s*\n", text)
+            notes[day]["text"] = "\n\n".join(" ".join(p.split()) for p in paragraphs)
+
+    with open(path, encoding="utf-8") as fh:
+        for raw in fh:
+            line = raw.rstrip()
+            if line.lstrip().startswith("#"):
+                continue
+            new = OUTING_DAY.fullmatch(line)
+            if new:
+                finish()
+                day, body = new.group(1), []
+                notes.setdefault(day, {})
+                continue
+            if day is None:
+                if line.strip():
+                    print(f"  ! {OUTINGS_FILE}: '{line.strip()[:40]}' comes before any "
+                          f"day — start each outing with its date, 2026-10-17")
+                continue
+            key = OUTING_KEY.fullmatch(line)
+            if key and not any(b.strip() for b in body):
+                notes[day][key.group(1).lower()] = key.group(2).strip()
+                continue
+            body.append(line)
+    finish()
+
+    for d in sorted(notes):
+        if d not in days:
+            print(f"  ! {OUTINGS_FILE}: no photographs were taken on {d}")
+    notes = {d: n for d, n in notes.items() if n and d in days}
+    if notes:
+        print(f"  {OUTINGS_FILE}: {len(notes)} outing(s) described")
+    return notes
 
 
 def average_tone(img):
@@ -1127,6 +1193,9 @@ def publish(photos, collections, skipped, keys, reused):
         picture = contact_image()
         if picture:
             manifest["contact"]["image"] = picture
+    outings = outing_notes({str(p.get("date", ""))[:10] for p in photos})
+    if outings:
+        manifest["outings"] = outings
 
     share_pages(photos)
 

@@ -76,12 +76,48 @@ A note is also how to give a species a name a filename cannot hold:
 `Short Eared Owl.txt` carries `species: Short-eared Owl`. A note works in any
 collection.
 
+## Outings
+
+Every day you took photographs on is an outing. `#outings` lists them all,
+newest first, a year to a heading, each with a few frames from across the
+day. Each day has a page of its own at `#outing-2026-10-17`: what turned up,
+when (from the first frame to the last), on what kit, and the photographs in
+the order they were taken. Links at the foot go to the day before and the day
+after, and a photograph opened anywhere on the site links back to the day it
+was taken on.
+
+Nothing has to be typed for it — the days come from the photographs' own
+dates. A day you have something to say about gets it from `originals/outings.txt`:
+
+```
+2026-10-17
+title: Kingfishers
+place: The river
+Six of them in an hour, all from the same stump.
+
+Paragraphs are split by a blank line, like this.
+
+2026-10-31
+place: Deer park
+```
+
+Each outing starts with its date on a line of its own. `title` and `place`
+are optional and go first; everything after them is the words. Lines starting
+with `#` are left out. A day with no title is called by its date, and a
+place shows in the viewer too, before the date a photograph was taken.
+
+The build says how many days it read, and warns about a date that has no
+photographs on it — usually a typo.
+
+The days are read off the camera's clock. If the clock was wrong, so is the
+day: put it right with a `date:` line in a note beside the photograph.
+
 ## The About page
 
 `#about` is the contact page grown up. It hangs one of the roll's photographs
 (named by its link in `ABOUT_PHOTO`, the red deer to begin with), your name,
-whatever you write in `ABOUT_TEXT`, how many photographs, species and
-collections the site holds, the address in `CONTACT_EMAIL` with a button that
+whatever you write in `ABOUT_TEXT`, how many photographs, outings, species
+and collections the site holds, the address in `CONTACT_EMAIL` with a button that
 copies it, and the kit — every body and lens, with how many frames each made,
 read off the photographs themselves.
 
@@ -254,6 +290,7 @@ photography-portfolio/          <- this is the git repo root
     swan-at-rest.jpg
     swan-at-rest.txt            <- optional: details you type yourself
     camera.txt                  <- optional: details a whole roll shares
+    outings.txt                 <- optional: a title, place and words per day
   photos/                       <- generated: resized web copies
     swan-at-rest-720.avif       <- the roll's copy, one per width per format
     swan-at-rest-1440.avif         (.webp and .jpg sit beside each one)
@@ -282,6 +319,7 @@ Top of `build.py`:
 - `CONTACT_HEADING` / `CONTACT_EMAIL` — the About page's address
 - `ABOUT_PHOTO` / `ABOUT_TEXT` — its photograph and its few lines about you
 - `SPECIES_FROM` — the collections whose captions name the animal in them
+- `OUTINGS_FILE` — the file in `originals/` that describes days out
 - `LONG_EDGE` — the viewer's copy, default 3200px
 - `GRID_WIDTHS` — the widths the roll is cut to, default 720 and 1440
 - `FULL_WIDTHS` — the widths the viewer may open, default 1440, 2048 and 3200

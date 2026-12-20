@@ -323,7 +323,7 @@
   .about-text{ display:flex; flex-direction:column; gap:32px; padding-top:4px; min-width:0; }
   .about-bio{ margin:16px 0 0; font-size:17px; line-height:1.6; color:var(--graphite); max-width:34em; }
   .stats{
-    display:grid; grid-template-columns:repeat(3, 1fr); gap:16px;
+    display:grid; grid-auto-flow:column; grid-auto-columns:1fr; gap:16px;
     margin:0; padding:20px 0;
     border-top:1px solid var(--hairline); border-bottom:1px solid var(--hairline);
   }
@@ -402,6 +402,60 @@
   .crumb{ margin:0; font-family:'Cousine',ui-monospace,monospace; font-size:13px; color:var(--ash); }
   .crumb a{ color:inherit; text-decoration:underline; text-underline-offset:3px; }
   .crumb a:hover{ color:var(--ink); }
+
+  /* Outings: every day out, newest first, a year to a heading — when, what it
+     was, and a few frames from across it. */
+  .outing-year{ margin-top:36px; }
+  .outing-list{ list-style:none; margin:12px 0 0; padding:0; }
+  .outing-item{
+    display:grid; grid-template-columns:7rem minmax(0,1fr) auto;
+    align-items:center; gap:8px 32px;
+    padding:14px 0; border-top:1px solid var(--hairline);
+    color:var(--ink); text-decoration:none;
+  }
+  .outing-when,.outing-what{
+    font-family:'Cousine',ui-monospace,monospace; font-size:13px; color:var(--ash);
+  }
+  .outing-body{ display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .outing-name{ font-size:19px; line-height:1.3; transition:color .15s ease; }
+  .outing-item:hover .outing-name{ color:var(--ash); }
+  .outing-strip{ display:flex; gap:6px; justify-content:flex-end; }
+  .outing-strip .plate{ flex:none; height:88px; overflow:hidden; }
+
+  /* Over one day's roll: the title and the facts on the left, the words on
+     the right, both settling on the same line at the foot. */
+  .outing-head{
+    display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+    gap:24px 64px; margin-top:6px;
+  }
+  .outing-lede{ flex:1 1 520px; min-width:0; }
+  .outing-words{ flex:1 1 420px; max-width:560px; min-width:0; }
+  .outing-text{ margin:0 0 12px; font-size:17px; line-height:1.6; color:var(--graphite); }
+  .chips{
+    list-style:none; margin:16px 0 0; padding:0; display:flex; flex-wrap:wrap; gap:8px;
+    font-family:'Cousine',ui-monospace,monospace; font-size:13px; color:var(--graphite);
+  }
+  .chips li{ border:1px solid var(--rule); border-radius:999px; padding:5px 12px; }
+  .outing-on{
+    margin:0; font-family:'Cousine',ui-monospace,monospace; font-size:13px; color:var(--ash);
+  }
+  .outing-on a{ color:var(--safelight); text-decoration:none; }
+  .outing-on a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+  /* Under it, the days either side. */
+  .roll-foot{ max-width:1600px; margin:0 auto; padding:0 var(--gutter); }
+  .roll-foot[hidden]{ display:none; }
+  .outing-nav{
+    display:flex; justify-content:space-between; gap:20px 48px;
+    margin-top:36px; padding-top:28px; border-top:1px solid var(--hairline);
+  }
+  .outing-nav a{
+    display:flex; flex-direction:column; gap:2px; max-width:48%;
+    color:var(--ink); text-decoration:none;
+  }
+  .outing-next{ margin-left:auto; text-align:right; }
+  .outing-step{ font-size:17px; transition:color .15s ease; }
+  .outing-nav a:hover .outing-step{ color:var(--ash); }
 
   /* ---------------- the roll ---------------- */
   /* Rows the width of the page, every photograph in a row the same height and
@@ -603,6 +657,15 @@
   /* Tied now to the picture's width, the mark has to be allowed to fold onto
      a second line rather than force the stage wider again. */
   .viewer-caption .mark{ margin-top:2px; flex-wrap:wrap; gap:10px 28px; }
+  /* The way to the rest of the day it was taken on, under the gear. */
+  .viewer-outing{
+    display:inline-flex; flex-wrap:wrap; align-items:baseline; gap:2px 10px; margin-top:12px;
+    font-family:'Cousine',ui-monospace,monospace; font-size:13px;
+    color:var(--graphite); text-decoration:none;
+  }
+  .viewer-outing[hidden]{ display:none; }
+  .viewer-outing-kicker{ color:var(--ash); }
+  .viewer-outing:hover .viewer-outing-name{ color:var(--ink); }
 
   .viewer-close,.viewer-step{
     position:absolute; z-index:1;
@@ -703,6 +766,7 @@
     .about-text{ gap:24px; }
     .about-bio{ font-size:15px; }
     .stat dd{ font-size:24px; }
+    .stats{ grid-auto-flow:row; grid-template-columns:repeat(2, 1fr); }
     .about-reach{ display:block; }
     .about-email{ font-size:19px; }
     .about-actions{ margin-top:12px; }
@@ -724,6 +788,27 @@
     .species-cover{ flex:none; width:56px; height:56px; aspect-ratio:auto; }
     .species-name{ flex:1 1 auto; min-width:0; }
     .species-go{ display:block; font-size:20px; line-height:1; color:var(--ash); }
+    /* An outing is a row a thumb can find too: the words, then three frames
+       from the day under them. */
+    .outing-year{ margin-top:28px; }
+    .outing-list{ margin:10px calc(-1 * var(--gutter)) 0; }
+    .outing-item{
+      grid-template-columns:minmax(0,1fr); gap:6px; padding:14px var(--gutter);
+    }
+    .outing-name{ font-size:17px; }
+    .outing-strip{ justify-content:flex-start; margin-top:4px; }
+    .outing-strip .plate{ height:64px; }
+    .outing-strip .plate:nth-child(n+4){ display:none; }
+    .outing-head{ gap:16px; }
+    .outing-text{ font-size:15px; }
+    .outing-nav{ gap:16px; }
+    .outing-step{ font-size:15px; }
+    .viewer-outing{
+      display:flex; flex-direction:column; gap:2px; margin-top:16px; padding:12px 0;
+      border-top:1px solid var(--hairline);
+    }
+    .viewer-outing-kicker{ font-size:12px; }
+    .viewer-outing-name{ font-family:'Karla',system-ui,sans-serif; font-size:16px; color:var(--ink); }
     .site-foot{ flex-direction:column; padding:40px var(--gutter) 44px; }
 
     /* Centring the picture left it stranded ~190px below the control row.
@@ -807,8 +892,13 @@
   </div>
   <div class="roll-head" id="rollHead" hidden></div>
   <div class="roll" id="roll"></div>
-  <section class="page" id="species" aria-label="Species" hidden></section>
-  <section class="page" id="about" aria-label="About" hidden></section>
+  <div class="roll-foot" id="rollFoot" hidden></div>
+  <!-- Not id="about" and the rest: the addresses are #about, and a section
+       with the same id is an anchor — opening the link would scroll the page
+       past the bar to it. -->
+  <section class="page" id="outingsPage" aria-label="Outings" hidden></section>
+  <section class="page" id="speciesPage" aria-label="Species" hidden></section>
+  <section class="page" id="aboutPage" aria-label="About" hidden></section>
   <div class="sentinel" id="sentinel"></div>
 </main>
 
@@ -831,6 +921,10 @@
     <div class="viewer-caption">
       <div class="viewer-title" id="viewerTitle"></div>
       <div id="viewerMark"></div>
+      <a class="viewer-outing" id="viewerOuting" href="#" hidden>
+        <span class="viewer-outing-kicker">From the outing</span>
+        <span class="viewer-outing-name" id="viewerOutingName"></span>
+      </a>
     </div>
   </div>
 </div>
@@ -929,8 +1023,10 @@
     pages: document.getElementById('pages'),
     navRule: document.getElementById('navRule'),
     rollHead: document.getElementById('rollHead'),
-    about: document.getElementById('about'),
-    species: document.getElementById('species'),
+    about: document.getElementById('aboutPage'),
+    species: document.getElementById('speciesPage'),
+    outings: document.getElementById('outingsPage'),
+    rollFoot: document.getElementById('rollFoot'),
     footContact: document.getElementById('footContact'),
     fileInput: document.getElementById('fileInput'),
     brand: document.querySelector('.brand')
@@ -946,9 +1042,15 @@
   /* One species' photographs is a view like a collection, named
      'species:Red Kite' and kept at '#species-red-kite'. */
   const SPECIES_VIEW = 'species:';
+  /* Every day photographs were taken on is an outing: an index of them all,
+     and each day a view of its own, 'outing:2026-10-17' at
+     '#outing-2026-10-17'. */
+  const OUTINGS = 'Outings';
+  const OUTING_VIEW = 'outing:';
 
-  function isPage(name){ return name === ABOUT || name === SPECIES; }
+  function isPage(name){ return name === ABOUT || name === SPECIES || name === OUTINGS; }
   function isSpeciesView(name){ return String(name).indexOf(SPECIES_VIEW) === 0; }
+  function isOutingView(name){ return String(name).indexOf(OUTING_VIEW) === 0; }
 
   let photos = [];
   let formats = ['jpg'];
@@ -988,6 +1090,9 @@
   let rendered = 0;
   let published = false;
   let contact = null;
+  /* What build.py read out of originals/outings.txt: a title, a place and a
+     few lines for any day that has them, keyed on the day. */
+  let outingNotes = {};
 
   /* ---------- formatting ---------- */
 
@@ -1068,6 +1173,11 @@
   /* Every view that has an address of its own, in the order they are listed. */
   function views(){
     const list = [ALL].concat(collections);
+    const days = outingIndex();
+    if (days.length){
+      list.push(OUTINGS);
+      days.forEach(function(o){ list.push(OUTING_VIEW + o.day); });
+    }
     const kinds = speciesIndex();
     if (kinds.length){
       list.push(SPECIES);
@@ -1119,10 +1229,14 @@
       const kind = active.slice(SPECIES_VIEW.length);
       return photos.filter(p => p.species === kind);
     }
+    if (isOutingView(active)){
+      const o = outingFor(active.slice(OUTING_VIEW.length));
+      return o ? o.photos : [];
+    }
     return photos.filter(p => p.collection === active);
   }
 
-  function buildMark(x){
+  function buildMark(x, place){
     const exposure = [
       x.iso != null ? 'ISO' + x.iso : null,
       x.aperture != null ? '\u0192/' + x.aperture : null,
@@ -1133,7 +1247,9 @@
     const model = tidyModel(x.model, x.make);
     const focal = x.focal ? Math.round(x.focal) + 'mm' : null;
     const lens = x.lens || focal;
-    const date = shotDate(x.date);
+    const shot = shotDate(x.date);
+    /* Where, when the day it was taken on says — see outings.txt. */
+    const date = shot && place ? place + ' \u00b7 ' + shot : shot;
 
     if (!exposure && !make && !model && !lens && !date) return '';
 
@@ -1350,7 +1466,7 @@
       if (!p.w){
         p.w = img.naturalWidth; p.h = img.naturalHeight;
         frame.querySelector('.plate').style.aspectRatio = p.w + '/' + p.h;
-        frame.style.flexGrow = ratioOf(p);
+        frame.style.flexGrow = ratioOf(p) * GROW;
       }
     });
     img.addEventListener('error', function(){
@@ -1415,6 +1531,13 @@
   }
 
   /* ---------- the roll, in rows ---------- */
+
+  /* A photograph's share of its row is its shape, set as flex-grow — scaled
+     up, because flex hands out only that fraction of a row's space when the
+     shares come to less than one. An upright frame alone in a row, which on a
+     phone is every upright frame, is 0.8 of a share, and stopped a fifth
+     short of the edge it was meant to reach. */
+  const GROW = 1000;
 
   /* The shape of a photograph, wide over tall. One that has not said yet — a
      file dropped in while drafting, before its header is read — is taken for
@@ -1518,13 +1641,13 @@
     const sum = row.items.reduce(function(s, p){ return s + ratioOf(p); }, 0) + row.fill;
     row.items.forEach(function(p){
       const frame = buildFrame(p, sizesFor(ratioOf(p) / sum, n, L), row.lead);
-      frame.style.flexGrow = ratioOf(p);
+      frame.style.flexGrow = ratioOf(p) * GROW;
       el.appendChild(frame);
     });
     if (row.fill){
       const rest = document.createElement('div');
       rest.className = 'row-fill';
-      rest.style.flexGrow = row.fill;
+      rest.style.flexGrow = row.fill * GROW;
       el.appendChild(rest);
     }
     /* The height to hold open while this row is skipped. The stylesheet
@@ -1569,15 +1692,18 @@
   }
 
   function repaint(){
-    /* About and Species swap the pictures out rather than scrolling past them:
+    /* About, Species and Outings swap the pictures out rather than scrolling past them:
        no roll, no invitation to add photographs to a page of words. */
     const page = isPage(active) ? active : '';
     els.about.hidden = page !== ABOUT;
     els.species.hidden = page !== SPECIES;
+    els.outings.hidden = page !== OUTINGS;
     els.roll.hidden = !!page;
     if (page === ABOUT){ paintAbout(); revealPage(els.about); }
     if (page === SPECIES){ paintSpecies(); revealPage(els.species); }
+    if (page === OUTINGS){ paintOutings(); revealPage(els.outings); }
     paintRollHead();
+    paintRollFoot();
     resetRoll();
     rendered = 0;
     paintTabs();
@@ -1675,6 +1801,7 @@
 
   /* Over a roll that is one species: which, how many, and the way back. */
   function paintRollHead(){
+    if (isOutingView(active)){ paintOutingHead(); return; }
     if (!isSpeciesView(active)){
       els.rollHead.hidden = true;
       els.rollHead.innerHTML = '';
@@ -1686,6 +1813,259 @@
       '<h2 class="page-title">' + esc(active.slice(SPECIES_VIEW.length)) + '</h2>' +
       '<p class="page-sub">' + n + (n === 1 ? ' photograph' : ' photographs') + '</p>';
     els.rollHead.hidden = false;
+  }
+
+  /* ---------- outings ---------- */
+
+  /* The day a photograph was taken, as 2026-10-17, and the time on the clock,
+     as 08:25. The manifest's dates are the camera's own clock written out,
+     so they are read as written rather than through Date — which would move
+     them into the visitor's time zone, and carry a dawn in Kent back into
+     the evening before for anyone reading in Ohio. A file dropped in while
+     drafting has a real Date, and there the visitor's clock is the camera's. */
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+
+  function dayOf(p){
+    const d = p && p.date;
+    if (!d) return '';
+    if (d instanceof Date){
+      return isNaN(d.getTime()) ? ''
+        : d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+    const m = /^(\d{4}-\d{2}-\d{2})/.exec(String(d));
+    return m ? m[1] : '';
+  }
+
+  function clockOf(p){
+    const d = p && p.date;
+    if (!d) return '';
+    if (d instanceof Date){
+      return isNaN(d.getTime()) ? '' : pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    }
+    const m = /^\d{4}-\d{2}-\d{2}[T ](\d{2}:\d{2})/.exec(String(d));
+    return m ? m[1] : '';
+  }
+
+  function whenKey(p){
+    return p.date instanceof Date ? p.date.toISOString() : String(p.date || '');
+  }
+
+  function dayDate(day){
+    return new Date(+day.slice(0, 4), +day.slice(5, 7) - 1, +day.slice(8, 10));
+  }
+  function longDay(day){
+    const d = dayDate(day);
+    return d.getDate() + ' ' + d.toLocaleString('en-GB', {month: 'long'}) + ' ' + d.getFullYear();
+  }
+  function shortDay(day){
+    const d = dayDate(day);
+    return d.getDate() + ' ' + d.toLocaleString('en-GB', {month: 'short'});
+  }
+
+  /* Every day out, newest first, each with its photographs in the order they
+     were taken — a day reads as it happened, not in the order its frames
+     happened to be added to the site. */
+  function outingIndex(){
+    const seen = {}, list = [];
+    photos.forEach(function(p){
+      const day = dayOf(p);
+      if (!day) return;
+      if (!seen[day]){
+        const note = outingNotes[day] || {};
+        seen[day] = {day: day, photos: [],
+                     title: note.title || '', place: note.place || '', text: note.text || ''};
+        list.push(seen[day]);
+      }
+      seen[day].photos.push(p);
+    });
+    list.forEach(function(o){
+      o.photos.sort(function(a, b){
+        const x = whenKey(a), y = whenKey(b);
+        return x < y ? -1 : x > y ? 1 : 0;
+      });
+    });
+    return list.sort(function(a, b){ return a.day < b.day ? 1 : a.day > b.day ? -1 : 0; });
+  }
+
+  function outingFor(day){
+    return outingIndex().filter(function(o){ return o.day === day; })[0] || null;
+  }
+
+  /* What a day turned up: its species, the most photographed first. */
+  function outingKinds(o){
+    const count = {}, order = [];
+    o.photos.forEach(function(p){
+      if (!p.species) return;
+      if (!count[p.species]){ count[p.species] = 0; order.push(p.species); }
+      count[p.species]++;
+    });
+    order.sort(function(a, b){ return count[b] - count[a]; });
+    return order.map(function(k){ return {name: k, n: count[k]}; });
+  }
+
+  /* The same in a line — or, on a day with no animals in it, which
+     collections it went into: a morning at a car show is 'Cars'. */
+  function outingSummary(o){
+    const kinds = outingKinds(o);
+    if (kinds.length) return kinds.map(function(k){ return k.name; }).join(', ');
+    const cols = [];
+    o.photos.forEach(function(p){
+      if (p.collection && cols.indexOf(p.collection) === -1) cols.push(p.collection);
+    });
+    return cols.join(', ');
+  }
+
+  /* A day is called what outings.txt calls it, or else by its date. */
+  function outingName(o){ return o.title || longDay(o.day); }
+
+  function photosWord(n){ return n === 1 ? '1 photograph' : n + ' photographs'; }
+
+  /* A few frames from across the day rather than the first few of it, so a
+     morning that went from herons to kingfishers shows both. */
+  function pickAcross(list, n){
+    if (list.length <= n) return list.slice();
+    const out = [];
+    for (let i = 0; i < n; i++) out.push(list[Math.round(i * (list.length - 1) / (n - 1))]);
+    return out;
+  }
+
+  function outingItem(o, strip){
+    const view = OUTING_VIEW + o.day;
+    const summary = outingSummary(o);
+    const what = [o.place, photosWord(o.photos.length), o.title ? summary : '']
+      .filter(Boolean).map(esc).join(' &middot; ');
+    const plates = pickAcross(o.photos, 4).map(function(p){
+      strip.push(p);
+      const shape = (p.w && p.h) ? p.w + '/' + p.h : '3/2';
+      return '<span class="plate" style="aspect-ratio:' + shape + ';' + toneStyle(p) + '">' +
+               pictureMarkup(p, '', '(max-width:780px) 96px, 132px') +
+             '</span>';
+    }).join('');
+    return '<li><a class="outing-item" href="' + esc(urlFor(view)) + '" data-col="' + esc(view) + '">' +
+             '<span class="outing-when">' + esc(shortDay(o.day)) + '</span>' +
+             '<span class="outing-body">' +
+               '<span class="outing-name">' + esc(o.title || summary || longDay(o.day)) + '</span>' +
+               '<span class="outing-what">' + what + '</span>' +
+             '</span>' +
+             '<span class="outing-strip" aria-hidden="true">' + plates + '</span>' +
+           '</a></li>';
+  }
+
+  /* Every day out, a year to a heading. */
+  function paintOutings(){
+    const list = outingIndex();
+    const total = list.reduce(function(n, o){ return n + o.photos.length; }, 0);
+    const years = [];
+    list.forEach(function(o){
+      const y = o.day.slice(0, 4);
+      if (!years.length || years[years.length - 1].year !== y) years.push({year: y, list: []});
+      years[years.length - 1].list.push(o);
+    });
+    const strip = [];
+    els.outings.innerHTML =
+      '<div class="page-row" style="--i:0">' +
+        '<h2 class="page-title">Outings</h2>' +
+        '<p class="page-sub">' + (list.length === 1 ? '1 day out' : list.length + ' days out') +
+          ' &middot; ' + photosWord(total) + '</p>' +
+      '</div>' +
+      years.map(function(y, i){
+        return '<section class="outing-year page-row" style="--i:' + Math.min(i + 1, 4) + '"' +
+                 ' aria-labelledby="outings' + y.year + '">' +
+                 '<h3 class="kicker" id="outings' + y.year + '">' + y.year + '</h3>' +
+                 '<ul class="outing-list">' +
+                   y.list.map(function(o){ return outingItem(o, strip); }).join('') +
+                 '</ul>' +
+               '</section>';
+      }).join('');
+
+    /* As on the Species page, nothing below the fold is sent for until it is
+       nearly in view. */
+    els.outings.querySelectorAll('.outing-strip img').forEach(function(img, i){
+      img.loading = 'lazy';
+      releaseSources(img, strip[i].src);
+      whenDrawn(img, function(){ img.classList.add('shown'); });
+    });
+  }
+
+  /* Over a roll that is one day out: what it was called, where, when, on
+     what, whatever was written about it, and what it turned up. */
+  function paintOutingHead(){
+    const o = outingFor(active.slice(OUTING_VIEW.length));
+    if (!o){
+      els.rollHead.hidden = true;
+      els.rollHead.innerHTML = '';
+      return;
+    }
+    const n = o.photos.length, kinds = outingKinds(o);
+    const first = clockOf(o.photos[0]), last = clockOf(o.photos[n - 1]);
+    const span = first ? (first === last ? first : first + '\u2013' + last) : '';
+    const sub = [o.title ? longDay(o.day) : '', span, o.place]
+      .filter(Boolean).map(esc).join(' &middot; ');
+
+    const kit = kitList(o.photos);
+    const chips = [kinds.length ? kinds.length + ' species' : '', photosWord(n)]
+      .concat(kit.map(function(b){
+        /* Written out as a word here, not shouted: SONY is a logo's spelling. */
+        const make = b.make && b.make.length > 3 && b.make === b.make.toUpperCase()
+          ? b.make[0] + b.make.slice(1).toLowerCase() : b.make;
+        return [make, b.model].filter(Boolean).join(' ');
+      }))
+      .concat(kit.reduce(function(all, b){ return all.concat(b.lenses); }, []))
+      .filter(Boolean);
+
+    const words = (o.text || '').split(/\n\s*\n/).filter(Boolean).map(function(t){
+      return '<p class="outing-text">' + esc(t.trim()) + '</p>';
+    }).join('');
+    const on = kinds.map(function(k){
+      const view = SPECIES_VIEW + k.name;
+      return '<a href="' + esc(urlFor(view)) + '" data-col="' + esc(view) + '">' +
+               esc(k.name) + ' ' + k.n + '</a>';
+    }).join(' &middot; ');
+
+    els.rollHead.innerHTML =
+      '<p class="crumb"><a href="' + esc(urlFor(OUTINGS)) + '" data-col="' + OUTINGS + '">Outings</a>' +
+        (o.title ? ' / ' + esc(longDay(o.day)) : '') + '</p>' +
+      '<div class="outing-head">' +
+        '<div class="outing-lede">' +
+          '<h2 class="page-title">' + esc(outingName(o)) + '</h2>' +
+          (sub ? '<p class="page-sub">' + sub + '</p>' : '') +
+          '<ul class="chips" aria-label="About this outing">' +
+            chips.map(function(c){ return '<li>' + esc(c) + '</li>'; }).join('') +
+          '</ul>' +
+        '</div>' +
+        ((words || on)
+          ? '<div class="outing-words">' + words +
+              (on ? '<p class="outing-on">On this outing: ' + on + '</p>' : '') +
+            '</div>'
+          : '') +
+      '</div>';
+    els.rollHead.hidden = false;
+  }
+
+  /* Under a day out, the days either side of it: the one before on the left,
+     the one after on the right, the way a calendar runs. */
+  function paintRollFoot(){
+    const list = isOutingView(active) ? outingIndex() : [];
+    const at = list.map(function(o){ return o.day; }).indexOf(active.slice(OUTING_VIEW.length));
+    const older = at === -1 ? null : list[at + 1], newer = at === -1 ? null : list[at - 1];
+    if (!older && !newer){
+      els.rollFoot.hidden = true;
+      els.rollFoot.innerHTML = '';
+      return;
+    }
+    const step = function(o, cls, label){
+      const view = OUTING_VIEW + o.day;
+      return '<a class="' + cls + '" href="' + esc(urlFor(view)) + '" data-col="' + esc(view) + '">' +
+               '<span class="outing-step">' + label + '</span>' +
+               '<span class="outing-what">' + esc(o.title || outingSummary(o)) + '</span>' +
+             '</a>';
+    };
+    els.rollFoot.innerHTML =
+      '<nav class="outing-nav" aria-label="Other outings">' +
+        (older ? step(older, 'outing-prev', '&larr; ' + esc(longDay(older.day))) : '') +
+        (newer ? step(newer, 'outing-next', esc(longDay(newer.day)) + ' &rarr;') : '') +
+      '</nav>';
+    els.rollFoot.hidden = false;
   }
 
   /* ---------- about ---------- */
@@ -1706,9 +2086,9 @@
 
   /* What the photographs were taken on, read off the photographs: each body
      with how many frames it made, and under it the lenses it wore. */
-  function kitList(){
+  function kitList(from){
     const byKey = {}, list = [];
-    photos.forEach(function(p){
+    (from || photos).forEach(function(p){
       const make = tidyMake(p.make), model = tidyModel(p.model, p.make);
       if (!make && !model) return;
       const key = (make || '') + '|' + (model || '');
@@ -1747,6 +2127,7 @@
     const pic = aboutPhoto();
     const name = (els.brand.textContent || '').replace(/\s*photography\s*$/i, '').trim();
     const kinds = speciesIndex().length;
+    const days = outingIndex().length;
     const mail = 'mailto:' + esc(contact.email);
 
     let figure = '';
@@ -1769,6 +2150,8 @@
     };
     const stats =
       stat(photos.length, photos.length === 1 ? 'photograph' : 'photographs') +
+      (days ? stat(days, '<a href="' + esc(urlFor(OUTINGS)) + '" data-col="' + OUTINGS + '">' +
+                         (days === 1 ? 'outing' : 'outings') + '</a>') : '') +
       (kinds ? stat(kinds, '<a href="' + esc(urlFor(SPECIES)) + '" data-col="' + SPECIES + '">species</a>') : '') +
       (collections.length ? stat(collections.length, collections.length === 1 ? 'collection' : 'collections') : '');
 
@@ -1882,6 +2265,7 @@
     els.tabs.innerHTML = html;
 
     const pages =
+      (outingIndex().length ? tabLink(OUTINGS, active === OUTINGS || isOutingView(active), null) : '') +
       (speciesIndex().length ? tabLink(SPECIES, active === SPECIES || isSpeciesView(active), null) : '') +
       (contact ? tabLink(ABOUT, active === ABOUT, null) : '');
     els.pages.innerHTML = pages;
@@ -1909,6 +2293,10 @@
     if (!link) return;
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
     e.preventDefault();
+    /* The viewer's way to the day a photograph was taken on: the photograph
+       is put down first. Back still brings it up again, from the entry it
+       left in history. */
+    if (!viewer.root.hidden) closeViewer();
     if (active === link.dataset.col) return;
     goToView(link.dataset.col, true);
   });
@@ -1937,7 +2325,7 @@
     const files = Array.prototype.slice.call(fileList)
       .filter(function(f){ return f.type.indexOf('image/') === 0; });
     if (!files.length) return;
-    const target = (active === ALL || isPage(active) || isSpeciesView(active)) ? null : active;
+    const target = (active === ALL || isPage(active) || isSpeciesView(active) || isOutingView(active)) ? null : active;
     const reader = await loadExifr();
 
     for (const file of files){
@@ -1987,6 +2375,7 @@
         els.footContact.innerHTML = esc(contact.heading || 'Inquiries') + ' &middot; ' +
           '<a href="mailto:' + esc(contact.email) + '">' + esc(contact.email) + '</a>';
       }
+      outingNotes = (data.outings && typeof data.outings === 'object') ? data.outings : {};
       els.brand.removeAttribute('contenteditable');
       stampCopyright();
       formats = data.formats || ['jpg'];
@@ -2113,6 +2502,8 @@
     prev:  document.getElementById('viewerPrev'),
     next:  document.getElementById('viewerNext'),
     count: document.getElementById('viewerCount'),
+    outing: document.getElementById('viewerOuting'),
+    outingName: document.getElementById('viewerOutingName'),
     list:  [],
     i:     -1,
     opener: null
@@ -2313,14 +2704,29 @@
       revealViewer(p, src);
     });
     viewer.title.textContent = p.title || '';
-    viewer.mark.innerHTML = buildMark(p);
+    const day = dayOf(p), o = day ? outingFor(day) : null;
+    viewer.mark.innerHTML = buildMark(p, o && o.place);
+    /* The way to the rest of the day it was taken on — unless that is where
+       it was opened, or the day is this one photograph and nothing to say. */
+    if (o && active !== OUTING_VIEW + day &&
+        (o.photos.length > 1 || o.title || o.place || o.text)){
+      viewer.outing.href = urlFor(OUTING_VIEW + day);
+      viewer.outing.dataset.col = OUTING_VIEW + day;
+      viewer.outingName.textContent = (o.title ? o.title + ' \u00b7 ' : '') + longDay(day) + ' \u2192';
+      viewer.outing.hidden = false;
+    } else {
+      viewer.outing.hidden = true;
+    }
     /* Stepping is only offered when there is somewhere to step to. */
     const many = viewer.list.length > 1;
     viewer.prev.hidden = !many;
     viewer.next.hidden = !many;
     /* Where this photograph stands in what was opened, and what that was:
-       a collection by name, a species by its own. All of them needs no name. */
+       a collection by name, a species by its own, a day out by its title or
+       its date. All of them needs no name. */
+    const here = isOutingView(active) ? outingFor(active.slice(OUTING_VIEW.length)) : null;
     const where = isSpeciesView(active) ? active.slice(SPECIES_VIEW.length)
+                : isOutingView(active) ? (here ? outingName(here) : '')
                 : (active === ALL || isPage(active)) ? '' : active;
     viewer.count.innerHTML = many
       ? (viewer.i + 1) + ' / ' + viewer.list.length +
@@ -2332,7 +2738,7 @@
      walked straight out into the roll behind. Keep the ring inside. */
   function trapTab(e){
     if (e.key !== 'Tab' || viewer.root.hidden) return;
-    const ring = [viewer.close, viewer.share, viewer.prev, viewer.next].filter(function(el){
+    const ring = [viewer.close, viewer.share, viewer.prev, viewer.next, viewer.outing].filter(function(el){
       return el && !el.hidden && el.offsetParent !== null;
     });
     if (!ring.length) return;
