@@ -237,6 +237,25 @@ part of the site.
 Only ask for a weight some rule actually uses. Cousine's bold and Karla's
 medium were being downloaded for years by a page that never set either.
 
+## Watermarks
+
+For photographs going anywhere but this site, the wordmark as a watermark:
+
+```bash
+python3 watermark.py
+```
+
+It writes transparent PNGs into `watermarks/`, in white and in black, lettered
+in the masthead's own hand: `line` (one line, as the bar sets it), `stacked`
+(broken after the name, as the old sidebar set it) with `-right` and
+`-centred` versions for the other corners, and `name` alone. They are around
+4000px wide, so they stay sharp on a full-size export. In Lightroom Classic,
+pick one under Lightroom Classic > Edit Watermarks with Watermark Style set
+to Graphic, then set its size, opacity and corner there.
+
+`watermarks/` is not committed or deployed. Add a layout to `LAYOUTS` at the
+top of the script and run it again.
+
 ## Camera marks
 
 Each frame is signed with the camera that took it. If the make has a logo in
@@ -307,6 +326,9 @@ photography-portfolio/          <- this is the git repo root
   fonts/                        <- the typefaces, deployed
     karla.woff2
   fetch-fonts.py                <- refills fonts/. Run by hand, rarely.
+  watermark.py                  <- writes watermarks/. Run by hand.
+  watermarks/                   <- generated: the watermark PNGs.
+                                   NEVER deployed. Safe to delete.
   .build-cache/                 <- generated: copies kept between builds.
                                    NEVER deployed. Safe to delete.
 ```

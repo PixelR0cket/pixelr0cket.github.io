@@ -33,3 +33,6 @@ venv/
 
 # Encoded copies kept between builds so a rebuild only does what is new.
 /.build-cache/
+
+# Watermarks made by watermark.py for exporting photographs: not part of the site.
+/watermarks/
