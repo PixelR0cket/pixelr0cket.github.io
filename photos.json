@@ -145,70 +145,6 @@
       ]
     },
     {
-      "src": "photos/wildlife-kestrel-2-720.jpg",
-      "base": "photos/wildlife-kestrel-2",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-kestrel-2",
-      "fulls": [
-        1440,
-        1838
-      ],
-      "title": "Kestrel 2",
-      "species": "Kestrel",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 962,
-      "tone": "#508fbd",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.0003125,
-      "iso": 2500,
-      "date": "2026-12-19T16:07:48",
-      "id": "858f6529439c",
-      "added": "2026-12-19T20:11:35",
-      "was": [
-        "wildlife-dsc09359"
-      ]
-    },
-    {
-      "src": "photos/wildlife-stonechat-2-720.jpg",
-      "base": "photos/wildlife-stonechat-2",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-stonechat-2",
-      "fulls": [
-        1440,
-        1839
-      ],
-      "title": "Stonechat 2",
-      "species": "Stonechat",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 958,
-      "tone": "#574f45",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.0004,
-      "iso": 1250,
-      "date": "2026-12-19T14:58:25",
-      "id": "bf8f99c8c28d",
-      "added": "2026-12-19T20:11:35",
-      "was": [
-        "wildlife-dsc09279"
-      ]
-    },
-    {
       "src": "photos/wildlife-red-kite-2-720.jpg",
       "base": "photos/wildlife-red-kite-2",
       "grid": [
@@ -274,103 +210,6 @@
       ]
     },
     {
-      "src": "photos/wildlife-red-kite-4-720.jpg",
-      "base": "photos/wildlife-red-kite-4",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-red-kite-4",
-      "fulls": [
-        1440,
-        2017
-      ],
-      "title": "Red Kite 4",
-      "species": "Red Kite",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 960,
-      "tone": "#3e70a0",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.0003125,
-      "iso": 1250,
-      "date": "2026-12-19T13:05:26",
-      "id": "f93795e91cd8",
-      "added": "2026-12-19T20:11:35",
-      "was": [
-        "wildlife-dsc09183"
-      ]
-    },
-    {
-      "src": "photos/wildlife-kestrel-3-720.jpg",
-      "base": "photos/wildlife-kestrel-3",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-kestrel-3",
-      "fulls": [
-        1440,
-        1872
-      ],
-      "title": "Kestrel 3",
-      "species": "Kestrel",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 958,
-      "tone": "#776b58",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 346.0,
-      "aperture": 6.3,
-      "shutter": 0.000625,
-      "iso": 1000,
-      "date": "2026-12-19T11:49:46",
-      "id": "ba1220cfe432",
-      "added": "2026-12-19T20:11:35",
-      "was": [
-        "wildlife-dsc09013"
-      ]
-    },
-    {
-      "src": "photos/wildlife-kestrel-4-720.jpg",
-      "base": "photos/wildlife-kestrel-4",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-kestrel-4",
-      "fulls": [
-        1440,
-        2048,
-        2926
-      ],
-      "title": "Kestrel 4",
-      "species": "Kestrel",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 962,
-      "tone": "#748ba0",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.001,
-      "iso": 320,
-      "date": "2026-11-29T15:38:52",
-      "id": "e651f9487b97",
-      "added": "2026-11-29T19:06:30",
-      "was": [
-        "wildlife-dsc08552"
-      ]
-    },
-    {
       "src": "photos/wildlife-red-kite-5-720.jpg",
       "base": "photos/wildlife-red-kite-5",
       "grid": [
@@ -404,36 +243,6 @@
       ]
     },
     {
-      "src": "photos/wildlife-pied-wagtail-720.jpg",
-      "base": "photos/wildlife-pied-wagtail",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-pied-wagtail",
-      "fulls": [
-        1440,
-        2048,
-        2851
-      ],
-      "title": "Pied Wagtail",
-      "species": "Pied Wagtail",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 960,
-      "tone": "#4e644a",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.0015625,
-      "iso": 1250,
-      "date": "2026-11-14T15:13:26",
-      "id": "c23897a09219",
-      "added": "2026-11-14T18:27:43"
-    },
-    {
       "src": "photos/wildlife-red-kite-6-720.jpg",
       "base": "photos/wildlife-red-kite-6",
       "grid": [
@@ -464,39 +273,6 @@
       "added": "2026-11-14T18:11:32",
       "was": [
         "wildlife-dsc08284-2"
-      ]
-    },
-    {
-      "src": "photos/wildlife-grey-heron-2-720.jpg",
-      "base": "photos/wildlife-grey-heron-2",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-grey-heron-2",
-      "fulls": [
-        1440,
-        2048,
-        3200
-      ],
-      "title": "Grey Heron 2",
-      "species": "Grey Heron",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 960,
-      "tone": "#37362c",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.0008,
-      "iso": 500,
-      "date": "2026-10-04T15:20:44",
-      "id": "a2ef635016ad",
-      "added": "2026-11-08T13:20:37",
-      "was": [
-        "wildlife-dsc06077-4"
       ]
     },
     {
@@ -727,19 +503,19 @@
       "title": ""
     },
     {
-      "src": "photos/wildlife-angel-720.jpg",
-      "base": "photos/wildlife-angel",
+      "src": "photos/wildlife-herring-gull-2-720.jpg",
+      "base": "photos/wildlife-herring-gull-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-angel",
+      "full": "photos/full/wildlife-herring-gull-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Angel",
+      "title": "Herring Gull 2",
       "species": "Herring Gull",
       "collection": "Wildlife",
       "w": 1440,
@@ -754,7 +530,10 @@
       "iso": 100,
       "date": "2026-08-15T18:15:18",
       "id": "daf3f4b1725f",
-      "added": "2026-10-29T16:53:21"
+      "added": "2026-10-29T16:53:21",
+      "was": [
+        "wildlife-angel"
+      ]
     },
     {
       "src": "photos/wildlife-herring-gull-720.jpg",
@@ -1064,34 +843,6 @@
       "date": "2026-10-18T12:01:13",
       "id": "25d9f39b6750",
       "added": "2026-10-18T13:22:47"
-    },
-    {
-      "src": "photos/wildlife-grey-heron-in-tree-720.jpg",
-      "base": "photos/wildlife-grey-heron-in-tree",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-grey-heron-in-tree",
-      "fulls": [
-        1524
-      ],
-      "title": "Grey Heron In Tree",
-      "species": "Grey Heron",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 1800,
-      "tone": "#454121",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.000625,
-      "iso": 1000,
-      "date": "2026-10-17T09:05:32",
-      "id": "aafa8dec9cdf",
-      "added": "2026-10-17T15:03:38"
     },
     {
       "src": "photos/wildlife-kingfisher-6-720.jpg",
@@ -1482,8 +1233,8 @@
         2048,
         2713
       ],
-      "title": "Short-eared Owl",
-      "species": "Short-eared Owl",
+      "title": "Short Eared Owl",
+      "species": "Short Eared Owl",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -1625,39 +1376,6 @@
       "added": "2026-09-26T20:20:59",
       "was": [
         "wildlife-dsc05216"
-      ]
-    },
-    {
-      "src": "photos/wildlife-robin-7-720.jpg",
-      "base": "photos/wildlife-robin-7",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-robin-7",
-      "fulls": [
-        1440,
-        2048,
-        3200
-      ],
-      "title": "Robin 7",
-      "species": "Robin",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 960,
-      "tone": "#32332b",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 262.0,
-      "aperture": 6.3,
-      "shutter": 0.002,
-      "iso": 1250,
-      "date": "2026-09-26T11:13:44",
-      "id": "ec4ea6250dcc",
-      "added": "2026-09-26T20:20:59",
-      "was": [
-        "wildlife-dsc05123"
       ]
     },
     {
@@ -2019,19 +1737,19 @@
       "added": "2026-09-02T19:00:30"
     },
     {
-      "src": "photos/wildlife-early-bird-720.jpg",
-      "base": "photos/wildlife-early-bird",
+      "src": "photos/wildlife-blue-tit-3-720.jpg",
+      "base": "photos/wildlife-blue-tit-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-early-bird",
+      "full": "photos/full/wildlife-blue-tit-3",
       "fulls": [
         1440,
         2048,
         2597
       ],
-      "title": "Early Bird",
+      "title": "Blue Tit 3",
       "species": "Blue Tit",
       "collection": "Wildlife",
       "w": 1440,
@@ -2046,39 +1764,9 @@
       "iso": 80,
       "date": "2025-12-20T11:22:34",
       "id": "880bd6bfebf0",
-      "added": "2026-09-02T19:00:30"
-    },
-    {
-      "src": "photos/wildlife-blue-tit-2-720.jpg",
-      "base": "photos/wildlife-blue-tit-2",
-      "grid": [
-        720,
-        1440
-      ],
-      "full": "photos/full/wildlife-blue-tit-2",
-      "fulls": [
-        1440,
-        2048,
-        3200
-      ],
-      "title": "Blue Tit 2",
-      "species": "Blue Tit",
-      "collection": "Wildlife",
-      "w": 1440,
-      "h": 960,
-      "tone": "#5e717a",
-      "make": "SONY",
-      "model": "ILCE-6700",
-      "lens": "E 70-350mm F4.5-6.3 G OSS",
-      "focal": 350.0,
-      "aperture": 6.3,
-      "shutter": 0.0025,
-      "iso": 100,
-      "date": "2025-12-20T11:14:47",
-      "id": "6c43a30c2ba2",
       "added": "2026-09-02T19:00:30",
       "was": [
-        "wildlife-dsc00725"
+        "wildlife-early-bird"
       ]
     },
     {
@@ -2259,20 +1947,20 @@
       "added": "2026-08-25T13:29:48"
     },
     {
-      "src": "photos/wildlife-black-swan-720.jpg",
-      "base": "photos/wildlife-black-swan",
+      "src": "photos/wildlife-mute-swan-2-720.jpg",
+      "base": "photos/wildlife-mute-swan-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-black-swan",
+      "full": "photos/full/wildlife-mute-swan-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Black Swan",
-      "species": "Black Swan",
+      "title": "Mute Swan 2",
+      "species": "Mute Swan",
       "collection": "Wildlife",
       "w": 1440,
       "h": 960,
@@ -2286,7 +1974,10 @@
       "iso": 160,
       "date": "2025-11-30T14:24:39",
       "id": "2101da847e72",
-      "added": "2026-08-25T09:51:17"
+      "added": "2026-08-25T09:51:17",
+      "was": [
+        "wildlife-black-swan"
+      ]
     },
     {
       "src": "photos/landscape-mudeford-3-720.jpg",
@@ -2724,19 +2415,19 @@
       "added": "2026-08-21T14:42:00"
     },
     {
-      "src": "photos/wildlife-stag-720.jpg",
-      "base": "photos/wildlife-stag",
+      "src": "photos/wildlife-fallow-deer-2-720.jpg",
+      "base": "photos/wildlife-fallow-deer-2",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-stag",
+      "full": "photos/full/wildlife-fallow-deer-2",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Stag",
+      "title": "Fallow Deer 2",
       "species": "Fallow Deer",
       "collection": "Wildlife",
       "w": 1440,
@@ -2751,22 +2442,25 @@
       "iso": 320,
       "date": "2025-11-30T14:50:45",
       "id": "bf950a84e6c8",
-      "added": "2026-08-21T14:42:00"
+      "added": "2026-08-21T14:42:00",
+      "was": [
+        "wildlife-stag"
+      ]
     },
     {
-      "src": "photos/wildlife-rest-720.jpg",
-      "base": "photos/wildlife-rest",
+      "src": "photos/wildlife-mute-swan-720.jpg",
+      "base": "photos/wildlife-mute-swan",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-rest",
+      "full": "photos/full/wildlife-mute-swan",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Rest",
+      "title": "Mute Swan",
       "species": "Mute Swan",
       "collection": "Wildlife",
       "w": 1440,
@@ -2781,7 +2475,10 @@
       "iso": 100,
       "date": "2025-11-01T13:35:41",
       "id": "24c41b0ec027",
-      "added": "2026-08-21T14:42:00"
+      "added": "2026-08-21T14:42:00",
+      "was": [
+        "wildlife-rest"
+      ]
     },
     {
       "src": "photos/cars-plymouth-720.jpg",
@@ -2842,19 +2539,19 @@
       "added": "2026-08-21T14:31:04"
     },
     {
-      "src": "photos/wildlife-gull-attack-720.jpg",
-      "base": "photos/wildlife-gull-attack",
+      "src": "photos/wildlife-herring-gull-3-720.jpg",
+      "base": "photos/wildlife-herring-gull-3",
       "grid": [
         720,
         1440
       ],
-      "full": "photos/full/wildlife-gull-attack",
+      "full": "photos/full/wildlife-herring-gull-3",
       "fulls": [
         1440,
         2048,
         3200
       ],
-      "title": "Gull Attack",
+      "title": "Herring Gull 3",
       "species": "Herring Gull",
       "collection": "Wildlife",
       "w": 1440,
@@ -2869,7 +2566,10 @@
       "iso": 100,
       "date": "2026-08-15T18:14:57",
       "id": "4e68c0a652e5",
-      "added": "2026-08-21T14:25:32"
+      "added": "2026-08-21T14:25:32",
+      "was": [
+        "wildlife-gull-attack"
+      ]
     },
     {
       "src": "photos/landscape-mudeford-quay-sunset-720.jpg",
