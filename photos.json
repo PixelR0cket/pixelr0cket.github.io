@@ -19,6 +19,36 @@
   ],
   "photos": [
     {
+      "src": "photos/wildlife-otter-720.jpg",
+      "base": "photos/wildlife-otter",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-otter",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "title": "Otter",
+      "species": "Otter",
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#687375",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 177.0,
+      "aperture": 6.3,
+      "shutter": 0.004,
+      "iso": 320,
+      "date": "2026-12-12T12:01:34",
+      "id": "dfdff4c3d47b",
+      "added": "2026-12-26T21:30:54"
+    },
+    {
       "src": "photos/wildlife-kestrel-5-720.jpg",
       "base": "photos/wildlife-kestrel-5",
       "grid": [
