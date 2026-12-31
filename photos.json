@@ -19,6 +19,36 @@
   ],
   "photos": [
     {
+      "src": "photos/wildlife-chinese-water-deer-720.jpg",
+      "base": "photos/wildlife-chinese-water-deer",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-chinese-water-deer",
+      "fulls": [
+        1440,
+        2048,
+        2635
+      ],
+      "title": "Chinese Water Deer",
+      "species": "Chinese Water Deer",
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#6d645b",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 1250,
+      "date": "2026-12-22T08:34:48",
+      "id": "2acfcd86b6d7",
+      "added": "2026-12-31T15:56:01"
+    },
+    {
       "src": "photos/landscape-dsc04968-720.jpg",
       "base": "photos/landscape-dsc04968",
       "grid": [
