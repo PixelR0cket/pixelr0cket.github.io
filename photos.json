@@ -19,6 +19,526 @@
   ],
   "photos": [
     {
+      "src": "photos/wildlife-dsc01850-720.jpg",
+      "base": "photos/wildlife-dsc01850",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01850",
+      "fulls": [
+        1440,
+        2048,
+        2941
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#465058",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0015625,
+      "iso": 640,
+      "date": "2026-12-30T10:31:48",
+      "id": "820bd156b009",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01817-720.jpg",
+      "base": "photos/wildlife-dsc01817",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01817",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#726354",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0015625,
+      "iso": 1000,
+      "date": "2026-12-30T10:25:21",
+      "id": "bbc4dd5921b0",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01672-720.jpg",
+      "base": "photos/wildlife-dsc01672",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01672",
+      "fulls": [
+        1440,
+        2133
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 2160,
+      "tone": "#4a555a",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 800,
+      "date": "2026-12-29T08:47:13",
+      "id": "66350221f5b1",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/landscape-dsc01641-720.jpg",
+      "base": "photos/landscape-dsc01641",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/landscape-dsc01641",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Landscape",
+      "w": 1440,
+      "h": 810,
+      "tone": "#8d6e52",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 123.0,
+      "aperture": 5.6,
+      "shutter": 0.0008,
+      "iso": 400,
+      "date": "2026-12-29T08:28:20",
+      "id": "dae0e03c0c59",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01543-720.jpg",
+      "base": "photos/wildlife-dsc01543",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01543",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#646357",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 1250,
+      "date": "2026-12-28T14:59:36",
+      "id": "2382325af2ad",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01429-720.jpg",
+      "base": "photos/wildlife-dsc01429",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01429",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#575a56",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 500,
+      "date": "2026-12-28T14:27:51",
+      "id": "c265d8c73b91",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01409-720.jpg",
+      "base": "photos/wildlife-dsc01409",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01409",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#665b42",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 1250,
+      "date": "2026-12-28T14:08:28",
+      "id": "12808a93b3e9",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01219-720.jpg",
+      "base": "photos/wildlife-dsc01219",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01219",
+      "fulls": [
+        1440,
+        2024
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 1801,
+      "tone": "#4b739c",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 250,
+      "date": "2026-12-28T12:42:32",
+      "id": "a537575ab1aa",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01167-720.jpg",
+      "base": "photos/wildlife-dsc01167",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01167",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#645033",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 320,
+      "date": "2026-12-28T11:47:40",
+      "id": "31679d73588b",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01121-720.jpg",
+      "base": "photos/wildlife-dsc01121",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01121",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#755d3d",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0004,
+      "iso": 1000,
+      "date": "2026-12-28T11:44:16",
+      "id": "49a45cad0385",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc01101-720.jpg",
+      "base": "photos/wildlife-dsc01101",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc01101",
+      "fulls": [
+        1440,
+        2048,
+        2696
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#715637",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 400,
+      "date": "2026-12-28T11:42:58",
+      "id": "2a4b44aea26b",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc00904-720.jpg",
+      "base": "photos/wildlife-dsc00904",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc00904",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#bb8470",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 100,
+      "date": "2026-12-28T11:01:19",
+      "id": "31f19abab0fe",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc00804-720.jpg",
+      "base": "photos/wildlife-dsc00804",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc00804",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#8d98a4",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 320,
+      "date": "2026-12-28T10:55:07",
+      "id": "37d9f76f768f",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc00788-720.jpg",
+      "base": "photos/wildlife-dsc00788",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc00788",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#828995",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 400,
+      "date": "2026-12-28T10:49:51",
+      "id": "bd1c3c80bfaa",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/landscape-dsc00750-720.jpg",
+      "base": "photos/landscape-dsc00750",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/landscape-dsc00750",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Landscape",
+      "w": 1440,
+      "h": 960,
+      "tone": "#857d76",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 70.0,
+      "aperture": 5,
+      "shutter": 0.0004,
+      "iso": 250,
+      "date": "2026-12-28T10:47:19",
+      "id": "28c61e704cab",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/landscape-dsc00658-720.jpg",
+      "base": "photos/landscape-dsc00658",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/landscape-dsc00658",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Landscape",
+      "w": 1440,
+      "h": 511,
+      "tone": "#808987",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 70.0,
+      "aperture": 4.5,
+      "shutter": 0.0015625,
+      "iso": 320,
+      "date": "2026-12-28T10:13:54",
+      "id": "3db860614542",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc00622-720.jpg",
+      "base": "photos/wildlife-dsc00622",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc00622",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 960,
+      "tone": "#9d9a94",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 6.3,
+      "shutter": 0.0008,
+      "iso": 1250,
+      "date": "2026-12-28T10:05:50",
+      "id": "fb042b1f59b9",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
+      "src": "photos/wildlife-dsc00537-720.jpg",
+      "base": "photos/wildlife-dsc00537",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/wildlife-dsc00537",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Wildlife",
+      "w": 1440,
+      "h": 1080,
+      "tone": "#76805a",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "E 70-350mm F4.5-6.3 G OSS",
+      "focal": 350.0,
+      "aperture": 7.1,
+      "shutter": 0.002,
+      "iso": 1250,
+      "date": "2026-12-27T13:08:23",
+      "id": "c3928cf2ee5e",
+      "added": "2026-12-31T13:55:03",
+      "title": ""
+    },
+    {
       "src": "photos/wildlife-otter-720.jpg",
       "base": "photos/wildlife-otter",
       "grid": [
