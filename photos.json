@@ -19,6 +19,91 @@
   ],
   "photos": [
     {
+      "src": "photos/landscape-dsc04968-720.jpg",
+      "base": "photos/landscape-dsc04968",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/landscape-dsc04968",
+      "fulls": [
+        1440,
+        2133
+      ],
+      "collection": "Landscape",
+      "w": 1440,
+      "h": 2160,
+      "tone": "#19202a",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "17-40mm F1.8 DC | Art 025",
+      "focal": 40.0,
+      "aperture": 8,
+      "shutter": 0.008,
+      "iso": 400,
+      "date": "2026-09-21T18:49:34",
+      "id": "f44113ddb62c",
+      "added": "2026-12-31T15:22:37",
+      "title": ""
+    },
+    {
+      "src": "photos/landscape-dsc04951-720.jpg",
+      "base": "photos/landscape-dsc04951",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/landscape-dsc04951",
+      "fulls": [
+        1440,
+        2048,
+        3200
+      ],
+      "collection": "Landscape",
+      "w": 1440,
+      "h": 960,
+      "tone": "#383f3f",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "17-40mm F1.8 DC | Art 025",
+      "focal": 40.0,
+      "aperture": 5,
+      "shutter": 0.003125,
+      "iso": 800,
+      "date": "2026-09-21T18:47:24",
+      "id": "d61e74eecce6",
+      "added": "2026-12-31T15:22:37",
+      "title": ""
+    },
+    {
+      "src": "photos/landscape-dsc04927-720.jpg",
+      "base": "photos/landscape-dsc04927",
+      "grid": [
+        720,
+        1440
+      ],
+      "full": "photos/full/landscape-dsc04927",
+      "fulls": [
+        1440,
+        2133
+      ],
+      "collection": "Landscape",
+      "w": 1440,
+      "h": 2160,
+      "tone": "#545f35",
+      "make": "SONY",
+      "model": "ILCE-6700",
+      "lens": "17-40mm F1.8 DC | Art 025",
+      "focal": 25.4,
+      "aperture": 9,
+      "shutter": 0.003125,
+      "iso": 1250,
+      "date": "2026-09-21T18:21:46",
+      "id": "bbe0cf96d3a7",
+      "added": "2026-12-31T15:22:37",
+      "title": ""
+    },
+    {
       "src": "photos/wildlife-white-tailed-eagle-720.jpg",
       "base": "photos/wildlife-white-tailed-eagle",
       "grid": [
